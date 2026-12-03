@@ -1,8 +1,8 @@
 # ForgeSworn
 
-> Open-source libraries, tools and self-hosted apps for Nostr, Lightning, cryptography, QR codes, storage, live media and private coordination. This index helps developers and coding assistants find the ForgeSworn component that fits their task.
+> MIT-licensed libraries and self-hostable tools, mostly TypeScript and Rust. Many need no network, no money and no account: QR codes, spoken verification words, privacy proofs, secret sharing, geohashes, live streaming, local multiplayer and release tooling. The rest build sign-in, private groups, payments and AI-agent tools on Nostr and Lightning.
 
-Start with the task and target runtime below. Follow the project’s documentation for install commands, API examples and supported versions. Use the release documentation for the version you intend to integrate.
+Choose in this order. First, what the app must not need: a network, real money (Lightning) or an account (a Nostr key or the Signet app). An app that must never handle real money can use everything under "Needs nothing" and "No Nostr, no Lightning". If it must also keep strangers out, note that local-network and Bluetooth modes let anyone on the same network or in range ask to join, so the app decides who is let in. Second, the job: see "What are you building?". Third, the status: a registry name means a published package, "git" means install from the repository, and entries say when a repository calls itself experimental, alpha or a draft. Follow each project's own documentation for install commands, API examples and supported versions.
 
 ## Source and catalogue
 
@@ -10,6 +10,54 @@ Start with the task and target runtime below. Follow the project’s documentati
 - [Project catalogue](https://raw.githubusercontent.com/forgesworn/.github/main/forgesworn-repos.json): Machine-readable repository links, package names where listed, categories and relationships.
 - [Integration use cases](https://forgesworn.dev/use-cases.html): Workflows showing how multiple ForgeSworn projects fit together.
 - [Ecosystem map](https://forgesworn.dev/map/ecosystem-map.svg): Visual map of the repositories.
+
+## Needs nothing
+
+No network, no money, no account. Each runs locally.
+
+- [qr](https://github.com/forgesworn/qr): Generate QR codes and read them from a camera frame or an image. TypeScript, WASM, Rust and Kotlin. npm `@forgesworn/qr`, crates.io `forgesworn-qr`, Maven `io.github.forgesworn:qr`.
+- [spoken-token](https://github.com/forgesworn/spoken-token): Rotating words two people say aloud to prove who they are, derived from a shared secret. npm `spoken-token`.
+- [canary-kit](https://github.com/forgesworn/canary-kit): The same with a silent duress word. Group sync over Nostr is a separate, optional module. npm `canary-kit`.
+- [geohash-kit](https://github.com/forgesworn/geohash-kit): Encode and decode geohashes, find neighbours and distances, cover a polygon. npm `geohash-kit`.
+- [shamir-core](https://github.com/forgesworn/shamir-core) and [shamir-words](https://github.com/forgesworn/shamir-words): Split a secret into threshold shares, as bytes or as words to write down. npm `@forgesworn/shamir-core`, `@forgesworn/shamir-words`.
+- [keystore-kit](https://github.com/forgesworn/keystore-kit): Keep a secret in the browser behind a PIN or a biometric. npm `keystore-kit`.
+- [range-proof](https://github.com/forgesworn/range-proof): Prove a number lies in a range without revealing it. npm `@forgesworn/range-proof`.
+- [private-equality](https://github.com/forgesworn/private-equality): Find out whether two people hold the same secret, learning only yes or no. npm `@forgesworn/private-equality`.
+- [ring-sig](https://github.com/forgesworn/ring-sig): Prove someone belongs to a group without saying who. npm `@forgesworn/ring-sig`.
+- [tessera-kit](https://github.com/forgesworn/tessera-kit): Check locally whether a key is on a signed member list. npm `@forgesworn/tessera-kit`.
+- [mesh-kit](https://github.com/forgesworn/mesh-kit) and [capacitor-mesh-ble](https://github.com/forgesworn/capacitor-mesh-ble): Encrypted messages between nearby phones over Bluetooth, with no internet. Install from git.
+- [fray](https://github.com/forgesworn/fray): Realtime multiplayer for up to 8 players on one local network, with no server and no internet, in LAN-only mode. Rust, install from git.
+- [blockseed](https://github.com/forgesworn/blockseed): A public daily random seed nobody can choose, taken from the day's first Bitcoin block. It moves no money; supply block headers yourself or enable the fetch feature. Rust, install from git.
+- [forgemoji](https://github.com/forgesworn/forgemoji): Original emoji artwork bundled with the app. Install from git.
+- [jurisdiction-kit](https://github.com/forgesworn/jurisdiction-kit): Digital ages of consent, data-protection rules and professional registers for 28 countries. npm `jurisdiction-kit`.
+- [kithmoot-vision](https://github.com/forgesworn/kithmoot-vision): Face detection and background removal in camera video. Experimental: no qualified model yet.
+
+## No Nostr, no Lightning
+
+These need a network or a server you run, but no Nostr, no Lightning and no account with anyone.
+
+- [sapflow](https://github.com/forgesworn/sapflow): Self-hosted live streaming: SRT or RTMP in, low-latency HLS out, with recording. crates.io `sapflow` (pre-release); not yet used in a production show.
+- [spry-turn](https://github.com/forgesworn/spry-turn): Your own STUN/TURN server, or an embeddable relay for WebRTC. Install from git.
+- [rendezvous-kit](https://github.com/forgesworn/rendezvous-kit): Fair meeting places for several people by travel time. Needs a routing engine you host or a hosted routing API. npm `rendezvous-kit`.
+- [forgesworn-link](https://github.com/forgesworn/forgesworn-link): Connect paired devices across NATs with authenticated QUIC, through a relay you run. Install from git.
+- [foregather-kit](https://github.com/forgesworn/foregather-kit): Hand over an invitation by link or QR, then confirm it with spoken words. npm `@forgesworn/foregather-kit`, crates.io.
+- [anvil](https://github.com/forgesworn/anvil): Hardened, reproducible npm releases from GitHub Actions.
+- [context](https://github.com/forgesworn/context): Local code graphs and bounded source excerpts for coding agents, over MCP. npm `@forgesworn/context-tools`.
+- [quench](https://github.com/forgesworn/quench): See where Claude Code and Codex spend goes. Claude Code plugin.
+
+## What are you building?
+
+- Education and children's apps: [spoken-token](https://github.com/forgesworn/spoken-token) for a family safe-word lesson on voice-clone scams; [fray](https://github.com/forgesworn/fray) in LAN-only mode for play in one room; [qr](https://github.com/forgesworn/qr) to pair a parent's device with a child's; [jurisdiction-kit](https://github.com/forgesworn/jurisdiction-kit) for digital ages of consent; [forgesworn-demos](https://github.com/forgesworn/forgesworn-demos) for in-browser cryptography demos; [blockseed](https://github.com/forgesworn/blockseed) for daily puzzles nobody can rig. Reference apps that use Nostr relays: [kinterest](https://github.com/forgesworn/kinterest), a pocket-money ledger in which no real money moves, and [kintrinsic](https://github.com/forgesworn/kintrinsic), family screen-time limits (alpha). The payment libraries, public Nostr messaging and location sharing do not fit an app that must never handle real money or contact strangers.
+- Games: [fray](https://github.com/forgesworn/fray) for multiplayer without a game server (LAN-only, or online with hosts found through Nostr relays); [friend-link-kit](https://github.com/forgesworn/friend-link-kit) for invite links; [signet-play](https://github.com/forgesworn/signet-play) for player sign-in with the Signet app; [blockseed](https://github.com/forgesworn/blockseed) for daily seeds; [nostr-game-controller](https://github.com/forgesworn/nostr-game-controller) for a draft game and controller format; [spry-turn](https://github.com/forgesworn/spry-turn) for players behind strict NATs.
+- Family safety: [spoken-token](https://github.com/forgesworn/spoken-token), [canary-kit](https://github.com/forgesworn/canary-kit), [flock-kit](https://github.com/forgesworn/flock-kit), [kindependence](https://github.com/forgesworn/kindependence), [covey-kit](https://github.com/forgesworn/covey-kit), [kenspeckle](https://github.com/forgesworn/kenspeckle), [kintrinsic](https://github.com/forgesworn/kintrinsic).
+- Stopping impersonation and fraud: [spoken-token](https://github.com/forgesworn/spoken-token) for callers, couriers and drivers; [canary-kit](https://github.com/forgesworn/canary-kit) for a duress word; [private-equality](https://github.com/forgesworn/private-equality); [range-proof](https://github.com/forgesworn/range-proof) for thresholds, where someone you trust still vouches for the figure; [signet-verify](https://github.com/forgesworn/signet-verify) to age-gate a site without storing a date of birth.
+- Sign-in without passwords for people who have a Nostr key or the Signet app: [signet-login](https://github.com/forgesworn/signet-login). It does not replace email or passkey sign-in for the general public.
+- AI agents: [402-mcp](https://github.com/forgesworn/402-mcp) to find and pay for APIs within a budget (Lightning); [bray](https://github.com/forgesworn/bray) for a Nostr identity and tools; [rendezvous-mcp](https://github.com/forgesworn/rendezvous-mcp); [context](https://github.com/forgesworn/context); [quench](https://github.com/forgesworn/quench).
+- Paid APIs: [toll-booth](https://github.com/forgesworn/toll-booth) or [toll-booth-rs](https://github.com/forgesworn/toll-booth-rs), with a payment backend such as a Lightning node.
+
+## Not here
+
+Card or bank payments, PDF or document generation, email, password or OAuth sign-in, and UI component libraries.
 
 ## QR codes, invitations and pairing
 
@@ -73,7 +121,7 @@ Start with the task and target runtime below. Follow the project’s documentati
 - [RelaySwarm](https://github.com/forgesworn/relayswarm): Add experimental peer-assisted HLS to an hls.js player with WebRTC, Nostr rendezvous and HTTP fallback. Use project release artefacts or source as documented. See [RelaySwarmKit](https://github.com/forgesworn/relayswarm-kit) for Swift signalling.
 - [Spry TURN](https://github.com/forgesworn/spry-turn): Run a standalone Rust STUN/TURN relay or embed its native relay. Check the documented feature matrix, prereleases and deployment scope.
 - [KithMoot](https://github.com/forgesworn/kithmoot): Run or integrate private Nostr rooms with chat, files and calls. See [KithMoot Android](https://github.com/forgesworn/kithmoot-android) for the Kotlin implementation and [ForgeSworn Node](https://github.com/forgesworn/forgesworn-node) for self-hosted services.
-- [Fray](https://github.com/forgesworn/fray): Build a small realtime multiplayer game with Rust transport and session primitives. Use the starter and check current seat limits and supported paths.
+- [Fray](https://github.com/forgesworn/fray): Build a small realtime multiplayer game with Rust transport and session primitives, with no game server. LAN-only mode needs no internet; online play finds hosts through Nostr relays. Up to 8 seats by default. Use the starter; install from git.
 
 ## Developer tools and interoperability
 
