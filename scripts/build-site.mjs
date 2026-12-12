@@ -44,7 +44,7 @@ const REPO_WEBSITES = {
   gopherkind: 'https://gopherkind.com',
   'heartwood-esp32': 'https://heartwood.forgesworn.dev',
   kithmoot: 'https://kithmoot.forgesworn.dev',
-  'nostr-veil': 'https://forgesworn.github.io/nostr-veil/',
+  'nostr-veil': 'https://veil.forgesworn.dev/',
   'nwc-kit': 'https://nwc-kit.forgesworn.dev',
   'rendezvous-kit': 'https://forgesworn.github.io/rendezvous-kit/',
   sapwood: 'https://sapwood.forgesworn.dev',
