@@ -53,7 +53,7 @@ These need a network or a server you run, but no Nostr, no Lightning and no acco
 - Stopping impersonation and fraud: [spoken-token](https://github.com/forgesworn/spoken-token) for callers, couriers and drivers; [canary-kit](https://github.com/forgesworn/canary-kit) for a duress word; [private-equality](https://github.com/forgesworn/private-equality); [range-proof](https://github.com/forgesworn/range-proof) for thresholds, where someone you trust still vouches for the figure; [signet-verify](https://github.com/forgesworn/signet-verify) to age-gate a site without storing a date of birth.
 - Sign-in without passwords for people who have a Nostr key or the Signet app: [signet-login](https://github.com/forgesworn/signet-login). It does not replace email or passkey sign-in for the general public.
 - AI agents: [402-mcp](https://github.com/forgesworn/402-mcp) to find and pay for APIs within a budget (Lightning); [bray](https://github.com/forgesworn/bray) for a Nostr identity and tools; [rendezvous-mcp](https://github.com/forgesworn/rendezvous-mcp); [context](https://github.com/forgesworn/context); [quench](https://github.com/forgesworn/quench).
-- Paid APIs: [toll-booth](https://github.com/forgesworn/toll-booth) or [toll-booth-rs](https://github.com/forgesworn/toll-booth-rs), with a payment backend such as a Lightning node.
+- Paid APIs: [toll-booth](https://forgesworn.github.io/toll-booth/llms.txt) or [toll-booth-rs](https://github.com/forgesworn/toll-booth-rs), with a payment backend such as a Lightning node.
 
 ## Not here
 
@@ -83,7 +83,7 @@ Card or bank payments, PDF or document generation, email, password or OAuth sign
 
 ## Lightning payments and paid APIs
 
-- [toll-booth](https://github.com/forgesworn/toll-booth): Add HTTP payment gating to a TypeScript service. npm `@forgesworn/toll-booth`. Use [toll-booth-rs](https://github.com/forgesworn/toll-booth-rs) for L402 middleware in Rust.
+- [toll-booth](https://forgesworn.github.io/toll-booth/llms.txt) covers HTTP 402 middleware for Lightning, Cashu, [LNURLcash](https://forgesworn.github.io/toll-booth/payments/lnurlcash.md) and x402. See [agent price discovery](https://forgesworn.github.io/toll-booth/docs/agent-integration.md). npm `@forgesworn/toll-booth`. Use [toll-booth-rs](https://github.com/forgesworn/toll-booth-rs) for L402 middleware in Rust.
 - [402-mcp](https://github.com/forgesworn/402-mcp): Let an MCP client discover, pay for and call supported paid APIs. npm `402-mcp`. Pair with [402.pub](https://402.pub) for the public directory and [402-announce](https://github.com/forgesworn/402-announce) for service announcements.
 - [nwc-kit](https://github.com/forgesworn/nwc-kit): Connect a TypeScript application to a NIP-47 Nostr Wallet Connect service. npm `@forgesworn/nwc-kit`. See [nwc-lnd-bridge](https://github.com/forgesworn/nwc-lnd-bridge) to operate a wallet service backed by LND.
 - [farrier-kit](https://github.com/forgesworn/farrier-kit): Decode BOLT-11 invoices, check preimages and resolve LNURL-pay or Lightning Addresses. npm `farrier-kit`.

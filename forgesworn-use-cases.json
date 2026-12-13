@@ -89,15 +89,15 @@
     {
       "id": "monetise-api-one-line",
       "category": "payments",
-      "title": "Turn an existing API into a Lightning toll booth in an afternoon",
+      "title": "Charge per API request with Lightning, Cashu, LNURLcash or x402",
       "persona": "An indie developer with a useful HTTP API and no billing stack",
-      "problem": "Stripe means accounts, KYC, chargebacks, and minimum charges that make per-call micropayments impossible.",
+      "problem": "Occasional buyers want a single answer without signing up for a subscription.",
       "outcome": "Any route is gated behind a few satoshis per request, announced for discovery, and observable from an AI client — no user accounts at all.",
       "steps": [
         "Wrap the existing Express, Hono, or Workers handler with toll-booth middleware and set per-route pricing.",
-        "Point it at a Lightning backend (Phoenixd, LND, CLN, LNbits, or NWC) and switch on a daily free tier for casual users.",
+        "Configure a Lightning backend, Cashu, accepted LNURLcash mints or an x402 verifier. Enable discovery to publish a price catalogue.",
         "Call announce once at startup so a signed kind 31402 event publishes the service, pricing, and endpoints to relays.",
-        "The listing appears live on the 402.pub directory and in any agent's l402-search within seconds.",
+        "Check that a client can find the listing and read the prices at /.well-known/toll-booth before it pays.",
         "Point the read-only toll-booth-mcp at the SQLite ledger and ask an AI client 'how much did I earn this week?' without exposing the database."
       ],
       "stack": [
