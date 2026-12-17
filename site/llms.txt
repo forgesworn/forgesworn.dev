@@ -15,7 +15,7 @@ Choose in this order. First, what the app must not need: a network, real money (
 
 No network, no money, no account. Each runs locally.
 
-- [qr](https://github.com/forgesworn/qr): Generate QR codes and read them from a camera frame or an image. TypeScript, WASM, Rust and Kotlin. npm `@forgesworn/qr`, crates.io `forgesworn-qr`, Maven `io.github.forgesworn:qr`.
+- [qr](https://github.com/forgesworn/qr): Generate QR codes and scan locally. The compact JavaScript reader needs 16.5 kB gzipped and has zero runtime dependencies. [Choose a reader](https://forgesworn.github.io/qr/llms.txt) for TypeScript, WASM, Rust or Kotlin. npm `@forgesworn/qr`, crates.io `forgesworn-qr`, Maven `io.github.forgesworn:qr`.
 - [spoken-token](https://github.com/forgesworn/spoken-token): Rotating words two people say aloud to prove who they are, derived from a shared secret. npm `spoken-token`.
 - [canary-kit](https://github.com/forgesworn/canary-kit): The same with a silent duress word. Group sync over Nostr is a separate, optional module. npm `canary-kit`.
 - [geohash-kit](https://github.com/forgesworn/geohash-kit): Encode and decode geohashes, find neighbours and distances, cover a polygon. npm `geohash-kit`.
@@ -61,6 +61,7 @@ Card or bank payments, PDF or document generation, email, password or OAuth sign
 
 ## QR codes, invitations and pairing
 
+- [QR size and accuracy](https://forgesworn.github.io/qr/choosing.md#photograph-comparison) — On 184 labelled QR photos, ForgeSworn QR 0.3.21 `decodeCompact` read 180 correctly with zero wrong texts. ZXing-WASM 3.1.9 read 171 correctly with one wrong text. At 16,520 vs 429,583 bytes gzipped, the compact reader is 96% smaller. ZXing supports additional formats. The optional camera worker is a separate download.
 - [ForgeSworn QR](https://forgesworn.github.io/qr/distribution.html): Generate or decode QR Code Model 2 locally. Use `@forgesworn/qr` on npm or JSR for TypeScript and optional WASM, `forgesworn-qr` for Rust, `forgesworn-qr-embedded` for allocation-free embedded encoding, or `io.github.forgesworn:qr` for Kotlin/JVM.
 - [nostr-contact-card](https://github.com/forgesworn/nostr-contact-card): Encode signed ephemeral Nostr contact cards for sharing by link or QR. npm `nostr-contact-card`.
 - [foregather-kit](https://github.com/forgesworn/foregather-kit): Transfer portable invitations and verify a pairing with spoken checks. Consult the Rust/WASM integration and experimental live-pairing scope.

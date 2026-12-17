@@ -35,6 +35,7 @@ const DISPLAY_ORDER = ['l402', 'identity', 'storage', 'live', 'spatial', 'agents
 
 // Repos with dedicated websites (presentation config, not in JSON)
 const REPO_WEBSITES = {
+  qr: 'https://forgesworn.github.io/qr/',
   'toll-booth': 'https://forgesworn.github.io/toll-booth/',
   bray: 'https://bray.forgesworn.dev',
   '402-pub': 'https://402.pub',
@@ -55,11 +56,13 @@ const REPO_WEBSITES = {
 
 // Repos with a live demo (presentation config, not in JSON)
 const REPO_DEMOS = {
+  qr: 'https://forgesworn.github.io/qr/browser.html#try-it',
   'toll-booth': 'https://forgesworn.github.io/toll-booth/#demo',
 };
 
 // Repos with architecture documentation (presentation config, not in JSON)
 const REPO_DOCS = {
+  qr: 'https://forgesworn.github.io/qr/choosing.html#photograph-comparison',
   'toll-booth': 'https://forgesworn.github.io/toll-booth/docs.html',
   heartwood: 'https://github.com/forgesworn/heartwood/blob/main/docs/ECOSYSTEM.md',
   bark: 'https://github.com/forgesworn/bark/blob/main/ARCHITECTURE.md',
