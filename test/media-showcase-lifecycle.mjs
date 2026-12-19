@@ -1,4 +1,4 @@
-// Real homepage/controller with explicit HLS, room and media-state fixtures.
+// Real listening room controller with explicit HLS, room and media-state fixtures.
 // This qualifies startup ordering, not decoding, browser policy or physical playback.
 import assert from 'node:assert/strict';
 import { readFile } from 'node:fs/promises';
@@ -198,7 +198,7 @@ async function open({held=false,heldVisual=false,heldRoomCode=false,heldMetadata
     HTMLMediaElement.prototype.pause=function(){state.paused=true;this.dispatchEvent(new Event('pause'));for(const {reject}of state.playWaiters.splice(0))reject(new DOMException('Paused','AbortError'))};
     HTMLMediaElement.prototype.load=function(){state.trace.push({kind:'load'})};
   },{engine,reject,recorded,quality,holdPeerEnable,frameWitness,coldRoom,holdCommit});
-  await page.goto(origin+'/?q='+quality,{waitUntil:'domcontentloaded'});await page.waitForFunction(()=>fixture.requested);
+  await page.goto(origin+'/live-media.html?q='+quality,{waitUntil:'domcontentloaded'});await page.waitForFunction(()=>fixture.requested);
   if(!held)await page.waitForFunction(()=>!document.getElementById('public-play').disabled);
   return {page,context,errors,mediaRequests,release,releaseVisual,releaseRoomCode,releaseMetadata};
 }

@@ -39,3 +39,14 @@ building.  It doesn't modify that checkout or add a browser credential.
 Collecting WASM notices uses `cargo metadata --offline --locked` with the
 pinned source and already installed registry sources.  It does not create a
 Rust target directory or download dependencies.
+
+### QR encoder
+
+The homepage uses the ESM encoder and SVG renderer from
+[`@forgesworn/qr` 0.3.22](https://github.com/forgesworn/qr), MIT.
+`qr/` contains only the original `dist/{encode,errors,tables,svg}.js` files
+and the package licence. No camera or decoder code is required. To refresh,
+use `npm pack --ignore-scripts @forgesworn/qr@0.3.22` in a scratch directory,
+verify the published archive integrity, then copy the files from the package.
+The 0.3.22 archive SHA-512 in base64 is
+`5HhGCMiqeNzJcSbZpEBrYG0vchjHvemFn1nbcJvN5HOg2r+PGts8tUgQKNNpMQKIF9itGQqVqJYomhYwX0vWTg==`.

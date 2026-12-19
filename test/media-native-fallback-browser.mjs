@@ -1,5 +1,5 @@
 // node test/media-native-fallback-browser.mjs [--output RECEIPT.json]
-// Real generated landing/controller; explicitly simulated HLS, native media,
+// Real listening room controller; explicitly simulated HLS, native media,
 // listener presence and peer adapter. No decoding, sockets or speed claim.
 import assert from 'node:assert/strict';
 import { createServer } from 'node:http';
@@ -12,9 +12,9 @@ import { chromium } from 'playwright';
 const site = fileURLToPath(new URL('../site/', import.meta.url));
 const output = process.argv[2] === '--output' && process.argv[3] ? resolve(process.argv[3]) : null;
 if (process.argv.length > (output ? 4 : 2)) throw new Error('Use --output RECEIPT.json');
-const landing = await readFile(resolve(site, 'index.html'));
-assert.match(landing.toString(), /id="public-play"/, 'Build the generated landing page before this focused fixture.');
-const receipt = { scope: 'generated-landing-controller-native-fallback-with-explicit-media-and-network-mocks', passed: false,
+const landing = await readFile(resolve(site, 'live-media.html'));
+assert.match(landing.toString(), /id="public-play"/, 'The public listening room must include a play button.');
+const receipt = { scope: 'listening-room-controller-native-fallback-with-explicit-media-and-network-mocks', passed: false,
   decodedMediaClaim: false, realRelayOrPeerTraffic: false, landingSha256: createHash('sha256').update(landing).digest('hex'),
   pageErrors: [], forbiddenRequests: [], simulatedCases: [] };
 
@@ -85,7 +85,7 @@ const server = createServer(async (request, response) => {
     const target = resolve(site, `.${decodeURIComponent(path === '/' ? '/index.html' : path)}`);
     if (!target.startsWith(resolve(site) + sep)) { response.writeHead(404); response.end(); return; }
     response.writeHead(200, { 'Content-Type': mime[extname(target)] ?? 'application/octet-stream', 'Cache-Control': 'no-store' });
-    response.end(path === '/' || path === '/index.html' ? landing : await readFile(target));
+    response.end(path === '/live-media.html' ? landing : await readFile(target));
   } catch { response.writeHead(404); response.end(); }
 });
 await new Promise((done, fail) => { server.once('error', fail); server.listen(0, '127.0.0.1', done); });
@@ -215,7 +215,7 @@ try {
     await recorded.route('**/*', route => new URL(route.request().url()).origin === origin ? route.continue() : route.abort());
     await recorded.addInitScript(mockMedia, { recordedLive: true, holdNativeMetadata: true });
     await recorded.clock.install();
-    await recorded.goto(origin, { waitUntil: 'domcontentloaded', timeout: 10000 });
+    await recorded.goto(origin + '/live-media.html', { waitUntil: 'domcontentloaded', timeout: 10000 });
     await waitFor(recorded, () => !document.getElementById('public-play').disabled && window.__nativeFixture.listener, 'recorded ready landing');
     await recorded.evaluate(() => document.getElementById('public-play').click());
     await waitFor(recorded, () => window.__nativeFixture.frames > 0 && window.__nativeFixture.peerEnabled.includes(true) &&
@@ -259,7 +259,7 @@ try {
   await page.route('**/*', route => new URL(route.request().url()).origin === origin ? route.continue() : route.abort());
   await page.addInitScript(mockMedia);
   await page.clock.install();
-  await page.goto(origin, { waitUntil: 'domcontentloaded', timeout: 10000 });
+  await page.goto(origin + '/live-media.html', { waitUntil: 'domcontentloaded', timeout: 10000 });
   await waitFor(page, () => !document.getElementById('public-play').disabled && window.__nativeFixture.listener, 'ready landing');
   await page.evaluate(() => {
     const video = document.getElementById('lab-video'); video.volume = 0.37; video.muted = false;
@@ -359,7 +359,7 @@ try {
   });
   await iphone.route('**/*', route => new URL(route.request().url()).origin === origin ? route.continue() : route.abort());
   await iphone.addInitScript(mockMedia); await iphone.clock.install();
-  await iphone.goto(origin, { waitUntil: 'domcontentloaded', timeout: 10000 });
+  await iphone.goto(origin + '/live-media.html', { waitUntil: 'domcontentloaded', timeout: 10000 });
   await waitFor(iphone, () => !document.getElementById('public-play').disabled && window.__nativeFixture.listener, 'iPhone ready landing');
   await iphone.evaluate(() => {
     const video = document.getElementById('lab-video'); video.volume = 0.61; video.muted = false;

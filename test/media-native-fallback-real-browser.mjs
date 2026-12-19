@@ -1,5 +1,5 @@
 #!/usr/bin/env node
-// Real homepage recovery, with ONE intentional fatal Hls event after real 4K
+// Real listening room recovery, with ONE intentional fatal Hls event after real 4K
 // frames. This is a native-fallback regression, not spontaneous-failure,
 // sustained-continuity, peer-delivery or physical-device qualification.
 // node test/media-native-fallback-real-browser.mjs --site site --output PRIVATE.json
@@ -29,7 +29,7 @@ const mime = { '.html': 'text/html', '.mjs': 'text/javascript', '.js': 'text/jav
   '.mp4': 'video/mp4', '.m4s': 'video/iso.segment', '.svg': 'image/svg+xml', '.webp': 'image/webp',
   '.jpg': 'image/jpeg', '.woff2': 'font/woff2', '.txt': 'text/plain' };
 const receipt = { schema: 1, measuredAt: new Date().toISOString(), passed: false,
-  qualification: 'Intentional fatal-error recovery through the real homepage controller only',
+  qualification: 'Intentional fatal-error recovery through the real listening room controller only',
   scope: 'One fresh owned Chrome context and visible player. Real Hls, SDK, native RTC, public signalling and remote licensed 4K media. Exactly one intentional Hls.trigger fatal ERROR after decoded frames. No mocked capability, media, peer, native pipeline or audio routing; no physical-device or spontaneous-failure claim.',
   cacheBoundary: 'Candidate static routing disables browser HTTP cache throughout; remote media is not fulfilled or delayed.',
   audioBoundary: 'Native video audio, unmuted at 1x; native AAC decoder/counter evidence, no AudioContext or analyser.',
@@ -219,7 +219,7 @@ try {
     receipt.nativeMediaErrors.push({ at: Date.now(), playerId: event.playerId, errorType: error.errorType, code: error.code, data: error.data ?? null }); });
   await cdp.send('Network.enable'); await cdp.send('Media.enable');
   stage = 'real-initial-playback';
-  await page.goto(ORIGIN + '/?q=full', { waitUntil: 'domcontentloaded', timeout: Math.min(12_000, remaining()) });
+  await page.goto(ORIGIN + '/live-media.html?q=full', { waitUntil: 'domcontentloaded', timeout: Math.min(12_000, remaining()) });
   await waitFor(() => !document.getElementById('public-play').disabled);
   await page.locator('#public-play').click();
   await waitFor(() => { const q = window.__nativeFallbackQa, s = q.players[0]?.session;

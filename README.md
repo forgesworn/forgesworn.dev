@@ -52,22 +52,26 @@ against `forgesworn-repos.json` at build time, so each block links back to its
 repo. Add or edit workflows in the JSON; no template changes needed. The workflow
 count in the page title, meta tags and hero is filled in at build time.
 
-## Products
+## First visit
 
-The "Use something today" grid on the landing page is hand-written in
-`site/template.html`: it names things that are not all catalogue building
-blocks (flock, DonkeyRide, My Signet) and its copy is editorial. Update it when
-a product launches or its promise changes.
+The homepage in `site/home-template.html` features a hand-picked selection
+of projects. Set each card’s `data-project` to the catalogue name. Its text
+and `data-terms` feed local search alongside the generated catalogue rows.
+The QR encoder and the call-check exercise run entirely in the browser.
+The detailed reference is generated from `site/guide-template.html` and
+published at /guide.html. Keep existing anchors and listening links working
+when moving sections. The player is served at /live-media.html.
 
 ## Development
 
 ```sh
 npm run sync    # fetch the canonical forgesworn-repos.json
-npm run build   # generates site/index.html and site/use-cases.html
+npm run build   # generates site/index.html, site/guide.html and site/use-cases.html
 npm test
+node test/home-browser.mjs  # with Playwright Chromium installed, add --live to check production
 ```
 
-Both pages are generated output (gitignored) and are rebuilt in CI on deploy.
+All three pages are generated output (gitignored) and are rebuilt in CI on deploy.
 Tests run serially because their real child-process fixtures have bounded
 startup and ownership windows. All cases, assertions and deadlines are retained.
 
@@ -78,7 +82,7 @@ has its own permission notice and is not relicensed under MIT.
 
 ## Media comparison
 
-[Join the 4K listening room](https://forgesworn.dev/) and watch actual visitor
+[Join the 4K listening room](https://forgesworn.dev/live-media.html) and watch actual visitor
 connections and media traffic.  Play & join contributes verified video while
 the mix plays; pause stops sharing. Direct peers and HTTPS playback are
 available. Automatic short-lived Spry TLS access awaits a separately operated

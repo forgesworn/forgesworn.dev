@@ -1,7 +1,7 @@
 /**
  * build-site.mjs
- * Reads forgesworn-repos.json + site/template.html, replaces marker comments
- * with generated HTML, and writes site/index.html. Likewise
+ * Reads forgesworn-repos.json + site/home-template.html and site/guide-template.html, replaces marker comments
+ * with generated HTML, and writes site/index.html and site/guide.html. Likewise
  * forgesworn-use-cases.json + site/use-cases-template.html -> site/use-cases.html.
  */
 
@@ -41,11 +41,10 @@ const REPO_WEBSITES = {
   '402-pub': 'https://402.pub',
   bark: 'https://bark.forgesworn.dev',
   cambium: 'https://cambium.forgesworn.dev',
-  'canary-kit': 'https://canary.trotters.cc',
+  'canary-kit': 'https://vouch.mysignet.app/',
   'farrier-kit': 'https://farrier-kit.forgesworn.dev',
   gopherkind: 'https://gopherkind.com',
   'heartwood-esp32': 'https://heartwood.forgesworn.dev',
-  kithmoot: 'https://kithmoot.forgesworn.dev',
   'nostr-veil': 'https://veil.forgesworn.dev/',
   'nwc-kit': 'https://nwc-kit.forgesworn.dev',
   'rendezvous-kit': 'https://forgesworn.github.io/rendezvous-kit/',
@@ -502,27 +501,46 @@ ${cards}
 
 // ─── Main build function ───────────────────────────────────────────────────────
 
-export function buildMediaShowcaseHtml(source) {
-  const match = /<!-- SHOWCASE_START -->\s*(<main\b[\s\S]*?<\/main>)\s*<!-- SHOWCASE_END -->/.exec(source);
-  if (!match || !/^<main\b[^>]*\bdata-showcase="true"/.test(match[1])) {
-    throw new Error('The homepage requires the public media showcase, including its player and delivery observations.');
+// Generate the searchable directory at build time. Only catalogue data, never
+// search terms or demo payloads, goes into these rows.
+export function buildHome(template, data, useCases) {
+  const names = new Set();
+  const rows = data.categories.flatMap(category => category.repos.map(repo => {
+    if (names.has(repo.name) || repo.github !== 'https://github.com/forgesworn/' + repo.name ||
+        !/^[a-z0-9_.-]+$/i.test(repo.name)) throw new Error('Invalid catalogue entry: ' + repo.name);
+    names.add(repo.name);
+    const name = escHtml(repo.name);
+    const subject = escHtml(category.name);
+    const tags = escHtml((repo.tags || []).join(' '));
+    const npm = repo.npm ? `<span>npm · ${escHtml(repo.npm)}</span>` : '';
+    return `<div class="entry" data-name="${name}" data-subject="${subject}" data-tags="${tags}">
+      <div><h3><a href="${repo.github}">${name}</a></h3><span>${subject}</span></div>
+      <div><p>${escHtml(repo.description)}</p>${npm}</div>
+      <a class="path" aria-label="Source for ${name}" href="${repo.github}">Source ↗</a>
+    </div>`;
+  }));
+  for (const [, name] of template.matchAll(/data-project="([^"]+)"/g)) {
+    if (!names.has(name)) throw new Error('Missing featured project: ' + name);
   }
-  // Reuse the actual public experience inside the homepage's existing main.
-  // Changes to the player therefore reach every public entry point together.
-  return match[1].replace(/^<main\b/, '<div').replace(/<\/main>$/, '</div>');
+  const subjects = data.categories.map(c => `<option>${escHtml(c.name)}</option>`);
+  return template
+    .replaceAll('<!-- REPO_COUNT -->', String(names.size))
+    .replaceAll('<!-- USE_CASE_COUNT -->', String(useCases.useCases.length))
+    .replace('<!-- SUBJECTS -->', () => subjects.join(''))
+    .replace('<!-- PROJECT_ROWS -->', () => rows.join('\n'));
 }
 
 export async function build(jsonPath, useCasesJsonPath) {
   const resolvedJson = jsonPath || join(ROOT, 'forgesworn-repos.json');
   const resolvedUseCases = useCasesJsonPath || join(ROOT, 'forgesworn-use-cases.json');
-  const templatePath = join(ROOT, 'site', 'template.html');
+  const templatePath = join(ROOT, 'site', 'guide-template.html');
   const outputPath = join(ROOT, 'site', 'index.html');
 
   const data = JSON.parse(readFileSync(resolvedJson, 'utf8'));
   const useCasesData = JSON.parse(readFileSync(resolvedUseCases, 'utf8'));
   let template = readFileSync(templatePath, 'utf8');
 
-  template = template.replace('<!-- MEDIA_SHOWCASE -->', buildMediaShowcaseHtml(readFileSync(join(ROOT, 'site', 'live-media.html'), 'utf8')));
+  const home = buildHome(readFileSync(join(ROOT, 'site', 'home-template.html'), 'utf8'), data, useCasesData);
   template = template.replace('<!-- HERO_STATS -->', buildHeroStatsHtml(data));
   template = template.replace('<!-- STACK_MAP_CARDS -->', buildStackMapCardsHtml(data));
   template = template.replace('<!-- STACK_MAP_SVG -->', buildStackMapSvgHtml(data));
@@ -531,10 +549,11 @@ export async function build(jsonPath, useCasesJsonPath) {
   template = template.replaceAll('<!-- REPO_COUNT -->', String(computeStats(data).repos));
   template = template.replaceAll('<!-- USE_CASE_COUNT -->', String(useCasesData.useCases.length));
 
-  writeFileSync(outputPath, template, 'utf8');
+  writeFileSync(outputPath, home, 'utf8');
+  writeFileSync(join(ROOT, 'site', 'guide.html'), template, 'utf8');
 
   const { repos, stacks, npmPackages } = computeStats(data);
-  console.log(`Built site/index.html -- ${repos} repos, ${stacks} categories, ${npmPackages} npm packages`);
+  console.log(`Built site/index.html and site/guide.html -- ${repos} repos, ${stacks} categories, ${npmPackages} npm packages`);
 }
 
 /**

@@ -8,7 +8,7 @@ import { resolve, relative, dirname, extname } from 'node:path';
 import { chromium } from 'playwright';
 import { verifyEvent, matchFilter } from '../site/vendor/media-peer-demo.js';
 
-const options = { url: 'https://forgesworn.dev/' };
+const options = { url: 'https://forgesworn.dev/live-media.html' };
 for (let i = 2; i < process.argv.length; i += 2) {
   const key = { '--url': 'url', '--site': 'site', '--output': 'output', '--screenshots': 'screenshots' }[process.argv[i]];
   assert(key && process.argv[i + 1], 'Use --output PRIVATE.json [--site site] [--screenshots PRIVATE-DIR] [--url PAGE]');

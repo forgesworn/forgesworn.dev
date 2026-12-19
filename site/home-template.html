@@ -1,0 +1,639 @@
+<!doctype html>
+<html lang="en-GB">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <link rel="canonical" href="https://forgesworn.dev/" />
+    <link rel="describedby" href="/llms.txt" />
+    <meta property="og:type" content="website" />
+    <meta property="og:url" content="https://forgesworn.dev/" />
+    <meta property="og:title" content="ForgeSworn • Open-source apps and libraries" />
+    <meta
+      property="og:description"
+      content="Scan a QR code offline, check a caller with a shared phrase or stream a gig from your own server."
+    />
+    <meta property="og:image" content="https://forgesworn.dev/assets/first-visit.png" />
+    <meta property="og:image:alt" content="The ForgeSworn radio tower above a mountain lake at sunset" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <script type="application/ld+json">
+      {
+        "@context": "https://schema.org",
+        "@type": "Organization",
+        "name": "ForgeSworn",
+        "url": "https://forgesworn.dev/",
+        "logo": "https://forgesworn.dev/anvil-square.png",
+        "sameAs": ["https://github.com/forgesworn", "https://www.npmjs.com/org/forgesworn"]
+      }
+    </script>
+    <meta name="theme-color" content="#0c1013" />
+    <title>ForgeSworn • Open-source apps, libraries and self-hosted tools</title>
+    <meta
+      name="description"
+      content="Make a QR code offline, practise a call check or run a live stream. Find open-source apps, libraries and software you can host yourself."
+    />
+    <link
+      rel="icon"
+      href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='6' fill='%230c1013'/%3E%3Cpath d='M2 9H30V13H25Q18 14 18 20L24 23V25H8V23L13 20Q13 15 10 14Q4 14 2 9' fill='%23ffbf58'/%3E%3C/svg%3E"
+    />
+    <link rel="preload" href="/fonts/fraunces-latin.woff2" as="font" type="font/woff2" crossorigin />
+    <link rel="preload" href="/fonts/inter-latin.woff2" as="font" type="font/woff2" crossorigin />
+    <link rel="stylesheet" href="/assets/home.css" />
+    <script type="module" src="/assets/home.mjs"></script>
+  </head>
+  <body id="top">
+    <a href="#projects" class="skip">Skip to projects</a>
+    <header>
+      <div class="row wrap">
+        <a class="brand" href="#top" aria-label="ForgeSworn home"
+          ><svg viewBox="0 0 48 34" aria-hidden="true">
+            <path d="M1 9h46v4H14Q5 13 1 9Z" fill="#ffd98d" />
+            <path d="M12 13h28v5h-5q-8 1-7 8h-9q1-7-7-8Z" fill="#ffb54e" />
+            <path d="M17 25h13l6 5v2H11v-2Z" fill="#dd8e36" />
+            <path d="m20 5-2-3m8 2 1-3m5 5 4-3" stroke="#ffbf64" stroke-width="2" stroke-linecap="round" /></svg
+          >Forge<span>Sworn</span></a
+        >
+        <button id="toggle" aria-label="Menu" aria-expanded="false" aria-controls="nav">
+          <svg viewBox="0 0 24 24" width="25" fill="none" stroke="currentColor" stroke-width="1.7">
+            <path d="M3 6h18M3 12h18M3 18h18" />
+          </svg>
+        </button>
+        <nav id="nav" aria-label="Main">
+          <a href="#projects">Projects</a>
+          <a href="/use-cases.html">Use cases</a>
+          <a href="/map/ecosystem-map.svg">Project map</a>
+          <a class="git" href="https://github.com/forgesworn">GitHub <span aria-hidden="true">↗</span></a>
+        </nav>
+      </div>
+    </header>
+    <main id="main-content">
+      <section class="hero" aria-labelledby="title">
+        <div class="wrap">
+          <div class="hero-copy">
+            <h1 id="title">Open-source apps<br /><em>and libraries.</em></h1>
+            <p>
+              Scan a QR code offline, check a caller with a shared phrase or stream a gig from your own server.
+            </p>
+            <div class="areas">
+              <a class="btn primary" href="#projects"
+                >Explore projects
+                <svg
+                  width="17"
+                  height="17"
+                  viewBox="0 0 20 20"
+                  fill="none"
+                  stroke="currentColor"
+                  stroke-width="1.65"
+                  aria-hidden="true"
+                >
+                  <path d="M10 2v15m-6-6 6 6 6-6" /></svg
+              ></a>
+              <a
+                class="btn"
+                aria-haspopup="dialog"
+                data-qr
+                href="https://forgesworn.github.io/qr/browser.html#try-it"
+                ><svg
+                  viewBox="0 0 24 24"
+                  width="20"
+                  height="20"
+                  aria-hidden="true"
+                  fill="none"
+                  stroke="currentColor"
+                  stroke-width="1.8"
+                  stroke-linejoin="round"
+                  stroke-linecap="round"
+                >
+                  <path d="M2 2h7v7H2zm13 0h7v7h-7zM2 15h7v7H2zm11-2h4v4h-4zm8 0h1v3m-9 5v1m4-1h4v-1" />
+                  <path d="M5.5 5.5v.1m13-.1v.1m-13 13v.1" stroke-width="2.6" />
+                </svg>
+                Make a QR code</a
+              >
+            </div>
+          </div>
+          <div class="scene"><img class="land" alt="" src="/assets/listening-room.webp" /></div>
+          <a class="tune" href="/live-media.html"
+            ><span class="play"
+              ><svg width="20" height="20" viewBox="0 0 20 20" fill="currentColor" aria-hidden="true">
+                <path d="m6 3 11 7L6 17Z" /></svg></span
+            ><span><b>Listening room ↗</b><small>Deja Vu · 4K mix</small></span
+            ><svg
+              width="62"
+              height="40"
+              viewBox="0 0 62 40"
+              fill="none"
+              stroke="currentColor"
+              stroke-width="2"
+              stroke-linecap="round"
+              aria-hidden="true"
+              class="wave"
+            >
+              <path
+                d="M1 18.5v3M5 16.5v7M9 18v4M13 13.5v13M17 17v6M21 14.5v11M25 8.5v23M29 13.5v13M33 5.5v29M37 11v18M41 3v34M45 9.5v21M49 16.5v7M53 12v16M57 16v8M61 18.5v3"
+              /></svg
+          ></a>
+        </div>
+      </section>
+      <div id="products"></div>
+      <section class="wrap" id="projects" aria-labelledby="find">
+        <div class="heading">
+          <h2 id="find">Find a project</h2>
+          <label class="search"
+            ><svg
+              width="20"
+              height="20"
+              viewBox="0 0 24 24"
+              stroke="currentColor"
+              fill="none"
+              stroke-width="1.8"
+              aria-hidden="true"
+            >
+              <circle cx="10" cy="10" r="7" />
+              <path d="m15 15 6 6" /></svg
+            ><input
+              type="search"
+              id="search"
+              aria-label="Search all projects"
+              autocomplete="off"
+              placeholder="Search by task or project"
+              aria-keyshortcuts="/"
+            /><kbd aria-hidden="true">/</kbd></label
+          >
+        </div>
+        <div class="filters" id="filters" role="group" aria-label="Browse projects">
+          <a href="#featured" aria-current="true">Featured</a>
+          <a href="#apps">Apps</a>
+          <a href="#libraries">Libraries</a>
+          <a href="#self-host">Self-host</a>
+          <a href="#all"
+            >All<span class="long"> projects</span> <span class="count"><!-- REPO_COUNT --></span></a
+          >
+        </div>
+        <div class="drawer" hidden>
+          <p id="found"></p>
+          <select id="category" aria-label="Filter by subject">
+            <option value="">All subjects</option>
+            <!-- SUBJECTS -->
+          </select>
+        </div>
+        <span class="sr" id="status" role="status"></span>
+        <div id="results" class="grid">
+          <article
+            data-project="qr"
+            data-groups="featured libraries"
+            data-terms="camera webcam barcode typescript kotlin rust javascript local browser offline QR codes"
+            style="--tone: #ffbe66"
+          >
+            <div class="identity">
+              <svg
+                viewBox="0 0 24 24"
+                width="20"
+                height="20"
+                aria-hidden="true"
+                fill="none"
+                stroke="currentColor"
+                stroke-width="1.8"
+                stroke-linejoin="round"
+                stroke-linecap="round"
+              >
+                <path d="M2 2h7v7H2zm13 0h7v7h-7zM2 15h7v7H2zm11-2h4v4h-4zm8 0h1v3m-9 5v1m4-1h4v-1" />
+                <path d="M5.5 5.5v.1m13-.1v.1m-13 13v.1" stroke-width="2.6" /></svg
+              >ForgeSworn QR
+            </div>
+            <h3>Read a QR code offline</h3>
+            <p>Scan a photo in your browser. The reader works on your device, so the image stays with you.</p>
+            <div class="action">
+              <a href="https://forgesworn.github.io/qr/browser.html#try-it">Try the scanner ↗</a
+              ><a href="https://github.com/forgesworn/qr">Source</a>
+            </div>
+          </article>
+          <article
+            data-project="canary-kit"
+            data-groups="featured apps"
+            data-terms="family safe word voice scam impersonation phone verify calls caller verification"
+            style="--tone: #77dac0"
+          >
+            <div class="identity">
+              <svg
+                viewBox="0 0 24 24"
+                width="20"
+                height="20"
+                aria-hidden="true"
+                fill="none"
+                stroke="currentColor"
+                stroke-width="1.8"
+                stroke-linejoin="round"
+                stroke-linecap="round"
+              >
+                <path d="M2 11v3m4-8v12m4-16v20m4-13v7m4-11v14m4-9v4" /></svg
+              >Canary
+            </div>
+            <h3>Check a caller</h3>
+            <p>Set up a shared phrase with someone you know. Practise what to do when the words don’t match.</p>
+            <div class="action">
+              <a data-practice aria-haspopup="dialog" href="https://github.com/forgesworn/canary-kit#what-a-match-means">Try a practice call →</a
+              ><a href="https://github.com/forgesworn/canary-kit">Source</a>
+            </div>
+          </article>
+          <article
+            data-project="sapflow"
+            data-groups="featured self-host"
+            data-terms="record live streaming video broadcast music OBS server self hosted HLS recording"
+            style="--tone: #aca5ff"
+          >
+            <div class="identity">
+              <svg
+                viewBox="0 0 24 24"
+                width="20"
+                height="20"
+                aria-hidden="true"
+                fill="none"
+                stroke="currentColor"
+                stroke-width="1.8"
+                stroke-linejoin="round"
+                stroke-linecap="round"
+              >
+                <circle cx="12" cy="10" r="2" />
+                <path
+                  d="M8.2 6a5.6 5.6 0 0 0 0 8M5.4 3a9.5 9.5 0 0 0 0 14M16 6a5.6 5.6 0 0 1 0 8m2.6-11a9.5 9.5 0 0 1 0 14M12 12 8 22m4-10 4 10m-6-3h4"
+                /></svg
+              >Sapflow
+            </div>
+            <h3>Stream a gig</h3>
+            <p>
+              Send live video from OBS to your own Rust server. Start with a rehearsal using the pre-release
+              build.
+            </p>
+            <div class="action">
+              <a href="https://github.com/forgesworn/sapflow#build-and-run">Run Sapflow ↗</a
+              ><a href="https://github.com/forgesworn/sapflow">Source</a>
+            </div>
+          </article>
+          <article
+            data-project="toll-booth"
+            data-groups="featured libraries"
+            data-terms="charge API payment paywall payments bitcoin HTTP 402"
+            style="--tone: #ff9876"
+          >
+            <div class="identity">
+              <svg
+                viewBox="0 0 24 24"
+                width="20"
+                height="20"
+                aria-hidden="true"
+                fill="none"
+                stroke="currentColor"
+                stroke-width="1.8"
+                stroke-linejoin="round"
+                stroke-linecap="round"
+              >
+                <path d="M14 2 4 14h7L9 22l11-13h-8Z" /></svg
+              >toll-booth
+            </div>
+            <h3>Charge per API request</h3>
+            <p>
+              Walk through a payment in your browser with simulated funds. Live payments need a payment backend.
+            </p>
+            <div class="action">
+              <a href="https://forgesworn.github.io/toll-booth/#demo">Simulate a payment ↗</a
+              ><a href="https://github.com/forgesworn/toll-booth">Source</a>
+            </div>
+          </article>
+          <article
+            data-project="wildbloom"
+            data-groups="featured apps"
+            data-terms="private backup storage files encryption"
+            style="--tone: #99caff"
+          >
+            <div class="identity">
+              <svg
+                viewBox="0 0 24 24"
+                width="20"
+                height="20"
+                aria-hidden="true"
+                fill="none"
+                stroke="currentColor"
+                stroke-width="1.8"
+                stroke-linejoin="round"
+                stroke-linecap="round"
+              >
+                <path d="M2 7V5q0-1 1-1h6l2 3h10q1 0 1 1v11q0 1-1 1H3q-1 0-1-1Z" />
+                <path d="M7 13h10m-10 3h6" /></svg
+              >Wildbloom
+            </div>
+            <h3>Keep encrypted copies</h3>
+            <p>
+              Encrypt files in your browser and choose where to store them. The public preview needs a signer
+              and storage.
+            </p>
+            <div class="action">
+              <a href="https://wildbloom.forgesworn.dev/">Explore the preview ↗</a
+              ><a href="https://github.com/forgesworn/wildbloom">Source</a>
+            </div>
+          </article>
+          <article
+            data-project="rendezvous-kit"
+            data-groups="featured libraries"
+            data-terms="fair meetup venue map location directions meeting maps"
+            style="--tone: #b5d87e"
+          >
+            <div class="identity">
+              <svg
+                viewBox="0 0 24 24"
+                width="20"
+                height="20"
+                aria-hidden="true"
+                fill="none"
+                stroke="currentColor"
+                stroke-width="1.8"
+                stroke-linejoin="round"
+                stroke-linecap="round"
+              >
+                <path d="m2 5 7-3 6 3 7-3v17l-7 3-6-3-7 3Zm7-3v17m6-14v17" /></svg
+              >rendezvous-kit
+            </div>
+            <h3>Meet halfway</h3>
+            <p>
+              Compare journey times to choose a fair meeting place. Connect your own routing engine or use a
+              routing API.
+            </p>
+            <div class="action">
+              <a href="/use-cases.html#fair-meetup">See the workflow ↗</a
+              ><a href="https://github.com/forgesworn/rendezvous-kit">Source</a>
+            </div>
+          </article>
+          <article
+            data-project="signet-app"
+            data-groups="apps"
+            data-terms="login account"
+            hidden
+            style="--tone: #dfafff"
+          >
+            <div class="identity">
+              <svg
+                viewBox="0 0 24 24"
+                width="20"
+                height="20"
+                aria-hidden="true"
+                fill="none"
+                stroke="currentColor"
+                stroke-width="1.8"
+                stroke-linejoin="round"
+                stroke-linecap="round"
+              >
+                <circle cx="12" cy="7" r="4" />
+                <path d="M4 21a8 8 0 0 1 16 0ZM9 18l2 2 4-4" /></svg
+              >My Signet
+            </div>
+            <h3>Sign in with Nostr</h3>
+            <p>Create a Signet or bring one you already have. Choose what to share with the apps you use.</p>
+            <div class="action">
+              <a href="https://mysignet.app/">Open My Signet ↗</a
+              ><a href="https://github.com/forgesworn/signet-app">Source</a>
+            </div>
+          </article>
+          <article
+            data-project="wildbloom-node"
+            data-groups="self-host"
+            data-terms="host storage server self hosted files encrypted"
+            hidden
+            style="--tone: #94c7f7"
+          >
+            <div class="identity">
+              <svg
+                viewBox="0 0 24 24"
+                width="20"
+                height="20"
+                aria-hidden="true"
+                fill="none"
+                stroke="currentColor"
+                stroke-width="1.8"
+                stroke-linejoin="round"
+                stroke-linecap="round"
+              >
+                <rect x="2" y="3" width="20" height="7" rx="2" />
+                <rect x="2" y="14" width="20" height="7" rx="2" />
+                <path d="M6 6h1M6 17h1" /></svg
+              >Wildbloom Node
+            </div>
+            <h3>Host a file store</h3>
+            <p>
+              Run a Blossom server and set storage limits for yourself, friends and guests. You provide the disk
+              space.
+            </p>
+            <div class="action">
+              <a href="https://github.com/forgesworn/wildbloom-node">Read the setup guide ↗</a>
+            </div>
+          </article>
+          <article
+            data-project="spry-turn"
+            data-groups="self-host"
+            data-terms="voice call video server self hosted"
+            hidden
+            style="--tone: #94c7f7"
+          >
+            <div class="identity">
+              <svg
+                viewBox="0 0 24 24"
+                width="20"
+                height="20"
+                aria-hidden="true"
+                fill="none"
+                stroke="currentColor"
+                stroke-width="1.8"
+                stroke-linejoin="round"
+                stroke-linecap="round"
+              >
+                <rect x="2" y="3" width="20" height="7" rx="2" />
+                <rect x="2" y="14" width="20" height="7" rx="2" />
+                <path d="M6 6h1M6 17h1" /></svg
+              >Spry TURN
+            </div>
+            <h3>Relay calls on your server</h3>
+            <p>
+              Help WebRTC clients connect when a direct path fails. You provide the server and relay bandwidth.
+            </p>
+            <div class="action">
+              <a href="https://github.com/forgesworn/spry-turn">Read the setup guide ↗</a>
+            </div>
+          </article>
+          <article
+            data-project="fray"
+            data-groups="libraries"
+            data-terms="multiplayer gaming games offline LAN"
+            hidden
+            style="--tone: #f8bb93"
+          >
+            <div class="identity">
+              <svg
+                viewBox="0 0 24 24"
+                width="20"
+                height="20"
+                aria-hidden="true"
+                fill="none"
+                stroke="currentColor"
+                stroke-width="1.8"
+                stroke-linejoin="round"
+                stroke-linecap="round"
+              >
+                <path d="M6 5h12c5 0 7 20 1 14l-4-4H9l-4 4C-1 25 1 5 6 5Z" />
+                <path d="M6 10h4M8 8v4m7-1h.2m2.5-2h.2" /></svg
+              >Fray
+            </div>
+            <h3>Play on one network</h3>
+            <p>
+              Build a multiplayer game in Rust. In LAN mode the players can connect without internet access.
+              Install from Git.
+            </p>
+            <div class="action"><a href="https://github.com/forgesworn/fray">See the examples ↗</a></div>
+          </article>
+          <article
+            data-project="geohash-kit"
+            data-groups="libraries"
+            data-terms="offline coordinates geohashes"
+            hidden
+            style="--tone: #b5d87e"
+          >
+            <div class="identity">
+              <svg
+                viewBox="0 0 24 24"
+                width="20"
+                height="20"
+                aria-hidden="true"
+                fill="none"
+                stroke="currentColor"
+                stroke-width="1.8"
+                stroke-linejoin="round"
+                stroke-linecap="round"
+              >
+                <path d="m2 5 7-3 6 3 7-3v17l-7 3-6-3-7 3Zm7-3v17m6-14v17" /></svg
+              >geohash-kit
+            </div>
+            <h3>Work with coordinates</h3>
+            <p>Encode and decode geohashes or find neighbouring cells. The library works offline.</p>
+            <div class="action"><a href="https://github.com/forgesworn/geohash-kit">Read the guide ↗</a></div>
+          </article>
+          <article
+            data-project="canary-kit"
+            data-groups="apps"
+            data-terms="vouch calls"
+            hidden
+            style="--tone: #77dac0"
+          >
+            <div class="identity">
+              <svg
+                viewBox="0 0 24 24"
+                width="20"
+                height="20"
+                aria-hidden="true"
+                fill="none"
+                stroke="currentColor"
+                stroke-width="1.8"
+                stroke-linejoin="round"
+                stroke-linecap="round"
+              >
+                <path d="M2 11v3m4-8v12m4-16v20m4-13v7m4-11v14m4-9v4" /></svg
+              >Signet Vouch
+            </div>
+            <h3>Set up a private call check</h3>
+            <p>
+              Pair with someone you know before your next call. Each of you gets two words to check with the
+              other person.
+            </p>
+            <div class="action">
+              <a href="https://vouch.mysignet.app/">Open Vouch ↗</a
+              ><a href="https://github.com/forgesworn/canary-kit">Source</a>
+            </div>
+          </article>
+        </div>
+        <div id="catalogue" hidden><!-- PROJECT_ROWS --></div>
+        <div id="empty" class="empty" hidden>
+          <h3>No projects found</h3>
+          <p>Try a shorter term, such as “video”, “QR” or “maps”.</p>
+          <button id="reset" class="plain">Clear search and filters</button>
+        </div>
+        <button class="btn" hidden id="more">Show more</button>
+        <noscript
+          ><style>
+            .filters,
+            .search {
+              display: none;
+            }
+          </style>
+          <p>Browse the <a class="plain" href="/guide.html">full project guide ↗</a>.</p></noscript
+        >
+      </section>
+      <section class="bottom">
+        <div class="wrap row">
+          <div>
+            <h2>How the projects fit together</h2>
+            <p>
+              Follow a stream from the stage to a listener’s browser, or see how to plan a meetup that gives
+              everyone a fair journey.
+            </p>
+          </div>
+          <a class="btn" href="/use-cases.html"
+            >Explore
+            <!-- USE_CASE_COUNT -->
+            use cases ↗</a
+          >
+        </div>
+      </section>
+    </main>
+    <footer class="wrap row">
+      <a class="brand" href="#top" aria-label="ForgeSworn home"
+        ><svg viewBox="0 0 48 34" aria-hidden="true">
+          <path d="M1 9h46v4H14Q5 13 1 9Z" fill="#ffd98d" />
+          <path d="M12 13h28v5h-5q-8 1-7 8h-9q1-7-7-8Z" fill="#ffb54e" />
+          <path d="M17 25h13l6 5v2H11v-2Z" fill="#dd8e36" />
+          <path d="m20 5-2-3m8 2 1-3m5 5 4-3" stroke="#ffbf64" stroke-width="2" stroke-linecap="round" /></svg
+        >Forge<span>Sworn</span></a
+      >
+      <div class="areas">
+        <a href="/guide.html">Project guide</a>
+        <a href="https://github.com/forgesworn/.github/blob/main/forgesworn-repos.json">Catalogue JSON</a>
+        <a href="https://github.com/sponsors/TheCryptoDonkey">Sponsor</a>
+        <a href="https://github.com/forgesworn/.github/blob/main/SECURITY.md">Security</a>
+        <a href="https://github.com/forgesworn">GitHub ↗</a>
+      </div>
+    </footer>
+    <dialog id="practice" aria-labelledby="practice-title">
+      <div class="row">
+        <h2 id="practice-title">Check a caller</h2>
+        <form method="dialog"><button class="close" aria-label="Close">×</button></form>
+      </div>
+      <p>Practice only. You and a friend have already set up a shared check. Your friend calls and asks for money.</p>
+      <p>The caller says <strong>willow river</strong>.<br>Your app expects <strong>willow garden</strong>.</p>
+      <p>Do the phrases match?</p>
+      <div class="areas">
+        <button type="button" class="btn" data-match="yes">Yes</button>
+        <button type="button" class="btn" data-match="no">No</button>
+      </div>
+      <p role="status" id="answer"></p>
+      <a class="plain" href="https://vouch.mysignet.app/">Set up a check in Signet Vouch ↗</a>
+    </dialog>
+    <dialog aria-labelledby="qrtitle" id="qr-demo">
+      <div class="row">
+        <h2 id="qrtitle">Make a QR code</h2>
+        <form method="dialog"><button class="close" aria-label="Close">×</button></form>
+      </div>
+      <p>Change the text and scan the result. Your text stays in this browser.</p>
+      <label for="payload">Text or link</label>
+      <input
+        type="text"
+        id="payload"
+        maxlength="140"
+        value="TICKET-0427"
+        autocomplete="off"
+        spellcheck="false"
+        autocapitalize="off"
+      />
+      <div id="output" role="img" aria-label="Generated QR code"></div>
+      <div class="areas">
+        <a id="save" class="btn primary" download="forgesworn-qr.svg">Save SVG ↓</a
+        ><a class="plain" href="https://forgesworn.github.io/qr/browser.html#generate-a-code-and-read-it-back"
+          >Use the library ↗</a
+        >
+      </div>
+    </dialog>
+  </body>
+</html>

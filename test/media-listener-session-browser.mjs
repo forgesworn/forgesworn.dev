@@ -9,7 +9,7 @@ import { resolve, relative, extname, dirname } from 'node:path';
 import { chromium } from 'playwright';
 import { verifyEvent, matchFilter } from '../site/vendor/media-peer-demo.js';
 
-const options = { url: 'https://forgesworn.dev/', quality: 'preview' };
+const options = { url: 'https://forgesworn.dev/live-media.html', quality: 'preview' };
 for (let index = 2; index < process.argv.length; index += 2) {
   const key = { '--url': 'url', '--quality': 'quality', '--site': 'site', '--output': 'output' }[process.argv[index]];
   assert(key && process.argv[index + 1], 'Use --output PRIVATE-RECEIPT.json [--site site] [--quality preview|full] [--url PAGE]');

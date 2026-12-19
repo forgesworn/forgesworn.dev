@@ -6,6 +6,10 @@ Choose in this order. First, what the app must not need: a network, real money (
 
 ## Source and catalogue
 
+- [Find a project](https://forgesworn.dev/#projects) by task or package. The homepage generates QR codes locally with @forgesworn/qr.
+- [Project guide](https://forgesworn.dev/guide.html) includes install commands, a payment flow diagram and links to source.
+- [Sapflow Studio](https://github.com/forgesworn/sapflow-studio) for live rehearsal and recording, [fmp4-kit](https://github.com/forgesworn/fmp4-kit) for writing fragmented MP4, [Fleetwing](https://github.com/forgesworn/fleetwing) for experimental SFrame support and [range-proof-native](https://github.com/forgesworn/range-proof-native) for native range proofs.
+
 - [ForgeSworn on GitHub](https://github.com/forgesworn): Canonical public repositories and the organisation’s project overview.
 - [Project catalogue](https://raw.githubusercontent.com/forgesworn/.github/main/forgesworn-repos.json): Machine-readable repository links, package names where listed, categories and relationships.
 - [Integration use cases](https://forgesworn.dev/use-cases.html): Workflows showing how multiple ForgeSworn projects fit together.
@@ -138,7 +142,7 @@ Card or bank payments, PDF or document generation, email, password or OAuth sign
 
 ## Optional
 
-- [ForgeSworn products](https://forgesworn.dev/): Browse the app directory, including My Signet, Flock, DonkeyRide and Wildbloom.
+- [ForgeSworn products](https://forgesworn.dev/): Browse the app directory, including My Signet, Canary and the Wildbloom preview. The hosted flock app is paused. KithMoot’s public landing page currently says “Coming soon”.
 - [Live media integration guide](https://forgesworn.dev/live-media.html): Compose a Sapflow origin, RelaySwarm delivery and optional Spry TURN.
 - [Live media benchmarks](https://forgesworn.dev/live-media-benchmarks.html): Methods, versions and raw results for the live media stack.
 - [Listening room and playback evidence](https://forgesworn.dev/llms-media.txt): Detailed media-demo notes and dated qualification runs.
