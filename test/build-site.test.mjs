@@ -1,5 +1,6 @@
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
+import { readFileSync } from 'node:fs';
 
 import {
   numberWord,
@@ -13,14 +14,32 @@ import {
   buildUseCasesHeroStatsHtml,
   buildUseCaseFiltersHtml,
   buildUseCaseSectionsHtml,
-  buildMediaShowcaseHtml,
+  buildHome,
 } from '../scripts/build-site.mjs';
 
-test('the homepage reuses the public player without nesting main elements or accepting the local lab', () => {
-  const source = '<header>outside</header><!-- SHOWCASE_START --><main id="main" data-showcase="true"><section><video id="lab-video"></video></section></main><!-- SHOWCASE_END --><footer>outside</footer>';
-  assert.equal(buildMediaShowcaseHtml(source), '<div id="main" data-showcase="true"><section><video id="lab-video"></video></section></div>');
-  assert.throws(() => buildMediaShowcaseHtml(source.replace(' data-showcase="true"', '')));
-  assert.throws(() => buildMediaShowcaseHtml(source.replace('<!-- SHOWCASE_END -->', '')));
+test('the homepage links to one public player without loading media itself', () => {
+  const home = readFileSync(new URL('../site/home-template.html', import.meta.url), 'utf8');
+  const room = readFileSync(new URL('../site/live-media.html', import.meta.url), 'utf8');
+  assert.match(home, /href="\/live-media\.html"/);
+  assert.doesNotMatch(home, /<video\b|<script[^>]+src="[^"]*media/);
+  assert.equal(room.match(/<main\b/g).length, 1);
+  assert.match(room, /<main\b[^>]*data-mode="public"[^>]*data-showcase="true"/);
+  assert.equal(room.match(/id="public-play"/g).length, 1);
+});
+
+test('home builds the directory from the catalogue and escapes text', () => {
+  const template = '<!-- REPO_COUNT --> / <!-- USE_CASE_COUNT --><!-- SUBJECTS --><!-- PROJECT_ROWS -->';
+  const data = structuredClone(FIXTURE);
+  data.categories[0].repos[0].description = '<b>test</b> $&';
+  const html = buildHome(template, data, { useCases: [1, 2] });
+  assert.match(html, /^4 \/ 2<option>L402/);
+  assert.match(html, /&lt;b&gt;test&lt;\/b&gt; \$&amp;/);
+  assert.equal(html.match(/class="entry"/g).length, 4);
+  assert.match(html, /npm · @forgesworn\/toll-booth/);
+  assert.ok(!html.includes('npm · null'));
+  assert.throws(() => buildHome('<article data-project="missing">', data, { useCases: [] }), /Missing featured/);
+  data.categories[0].repos[0].github = 'https://example.com';
+  assert.throws(() => buildHome(template, data, { useCases: [] }), /Invalid catalogue/);
 });
 
 // Minimal fixture: 2 categories, a few repos, some with npm null

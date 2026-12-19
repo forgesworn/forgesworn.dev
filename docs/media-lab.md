@@ -341,7 +341,7 @@ during cleanup.
 
 ## Check the launcher
 
-Check the homepage's startup controls with `npm run test:media:showcase:lifecycle`.
+Check the listening room’s startup controls with `npm run test:media:showcase:lifecycle`.
 This uses the real page and controller with explicit room, HLS and media-state
 fixtures. It checks same-tap playback ordering despite delayed room discovery,
 that room updates preserve the loading label, a blocked audible play can retry

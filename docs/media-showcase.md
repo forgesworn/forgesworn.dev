@@ -1,14 +1,12 @@
 # The 4K listening room
 
-The homepage, `live-media.html` and public `media-lab.html` lead with the
+The listening room at `live-media.html` and public `media-lab.html` lead with the
 complete licensed Deja Vu Ambient Sunrise Mix.  One **Play & join** action
 starts the music and enables RelaySwarm.  Standard video controls handle
 pause, seeking, volume and full screen.  Opening playback details keeps the
 same video running.
 
-The homepage build reuses the marked public main element from
-`site/live-media.html`, so its player, source and participation behaviour do
-not diverge.  `site/index.html` remains generated output.  The native
+The homepage links to the listening room. Existing quality links and media anchors open the same player there. Browsing the project catalogue does not start the player or join the room. The native
 loopback comparator at `media-lab.html` retains its separate process controls
 and opens its diagnostic sections automatically.
 
@@ -280,7 +278,7 @@ The small rolling cache means viewers need overlapping media positions to
 help one another.  **Invite someone to the room** copies a public link with
 the recording's quality.  The recipient's Play discovers the active shared
 clock and joins its current position, including when they arrive from the
-homepage without an invitation.
+listening room without an invitation.
 
 ## Shared listening session
 
@@ -427,7 +425,7 @@ HLS replay-prime barrier is cancelled during the handoff.
 
 The [native recovery receipt](evidence/native-hls-recovery-20261025.json)
 records an HTTP/2-controlled native comparison and an intentional fatal-error
-test through the real homepage controller. Terminal media errors stop the
+test through the real listening room controller. Terminal media errors stop the
 stall timer, leave listener presence and restore an enabled Play again control.
 The recovery test proves phase restoration and resource shutdown; its measured
 transition interruption is retained and it does not qualify uninterrupted

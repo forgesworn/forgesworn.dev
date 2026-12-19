@@ -3,19 +3,19 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>ForgeSworn | Turn it up. Build with it.</title>
-  <meta name="description" content="ForgeSworn is an open-source workshop: apps you can use today and libraries you can build with, on Nostr, Lightning and plain cryptography, so your identity, money, files, location and conversations answer to you rather than to a platform.">
+  <title>ForgeSworn project guide | Apps, libraries and protocols</title>
+  <meta name="description" content="Explore apps, libraries and protocols by subject, with links to their source, demos and install instructions.">
   <meta name="theme-color" content="#0a0a0f">
-  <link rel="canonical" href="https://forgesworn.dev/">
+  <link rel="canonical" href="https://forgesworn.dev/guide.html">
   <link rel="describedby" href="/llms.txt">
-  <meta property="og:title" content="ForgeSworn | Turn it up. Build with it.">
-  <meta property="og:description" content="Play the original 4K Deja Vu mix. Watch browsers share verified video, then build with open-source apps and libraries you control.">
+  <meta property="og:title" content="ForgeSworn project guide | Apps, libraries and protocols">
+  <meta property="og:description" content="Explore apps, libraries and protocols by subject, with links to their source, demos and install instructions.">
   <meta property="og:type" content="website">
-  <meta property="og:url" content="https://forgesworn.dev">
-  <meta property="og:image" content="https://forgesworn.dev/media/dejavu-preview/poster.jpg">
+  <meta property="og:url" content="https://forgesworn.dev/guide.html">
+  <meta property="og:image" content="https://forgesworn.dev/assets/first-visit.png">
   <meta name="twitter:card" content="summary_large_image">
-  <meta name="twitter:title" content="ForgeSworn | Turn it up. Build with it.">
-  <meta name="twitter:description" content="Play the original 4K Deja Vu mix. Watch browsers share verified video, then build with open-source apps and libraries you control.">
+  <meta name="twitter:title" content="ForgeSworn project guide | Apps, libraries and protocols">
+  <meta name="twitter:description" content="Explore apps, libraries and protocols by subject, with links to their source, demos and install instructions.">
   <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><rect width='32' height='32' rx='6' fill='%230a0a0f'/><text x='16' y='23' font-size='18' text-anchor='middle' fill='%23e8a838' font-family='serif'>&#9876;</text></svg>">
   <script type="application/ld+json">
   {
@@ -1381,9 +1381,8 @@
       .closing-actions { flex-direction: column; align-items: stretch; }
     }
   </style>
-  <link rel="stylesheet" href="/media-showcase.css?v=20261027-visual-provenance">
 </head>
-<body class="showcase-home">
+<body>
 
   <a class="skip-link" href="#main-content">Skip to content</a>
 
@@ -1393,7 +1392,7 @@
   <!-- ====== NAV ====== -->
   <nav class="nav" id="nav" style="top:2px;" aria-label="Main navigation">
     <div class="nav-inner">
-      <a href="#" class="nav-brand" aria-label="ForgeSworn home">
+      <a href="/" class="nav-brand" aria-label="ForgeSworn home">
         <svg class="nav-anvil" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
           <path d="M4 18h16v2H4v-2zm2-2h12l1-4H5l1 4zm3-6h6l0.5-2h-7l0.5 2zm2-4h2V4h-2v2z" fill="currentColor" opacity="0.85"/>
         </svg>
@@ -1412,7 +1411,7 @@
   </nav>
 
   <main id="main-content">
-  <!-- MEDIA_SHOWCASE -->
+  <div class="container" style="padding-top:7rem"><h1>Project guide</h1><a href="/#projects">Search all projects &rarr;</a></div>
 
   <!-- ====== THREE WAYS IN ====== -->
   <section class="ways" aria-label="Three ways in">
@@ -1421,7 +1420,7 @@
         <div class="way">
           <span class="way-label">Use it</span>
           <h3>Apps for people</h3>
-          <p>Install one and it is yours. There is no account to make and no company holding your data, so nothing can be sold, subpoenaed or lost in a breach.</p>
+          <p>Try a web app or run your own server. Each project explains the accounts, storage and infrastructure you need.</p>
           <a href="#products">Products &darr;</a>
         </div>
         <div class="way">
@@ -1450,9 +1449,9 @@
       <div class="section-divider">
         <span class="section-label">Use something today</span>
       </div>
-      <h2 class="reveal">Things you can run right now</h2>
+      <h2 class="reveal">Apps and self-hosted tools</h2>
       <p class="text-muted lede reveal" style="max-width:680px;">
-        Every one of these is open source, and every one is a real alternative to what you use now: as good or better, and free of cost, free of capture, free to use without permission.
+        Start with a demo or read the setup guide. Some projects require hardware, your own server or a payment provider.
       </p>
 
       <div class="product-grid reveal-stagger">
@@ -1461,33 +1460,30 @@
           <span class="product-form">Rust media origin &middot; MIT</span>
           <h3>Sapflow</h3>
           <p class="product-promise">Bring your broadcast to the browser.</p>
-          <p class="product-body">Publish over SRT or RTMP and play Low-Latency HLS with a small Rust origin.  Try the video demo, then build your own media path with Sapflow, verified peer delivery from RelaySwarm and Spry TURN.</p>
+          <p class="product-body">Run the pre-release on your server. Publish over SRT or RTMP and play Low-Latency HLS with a small Rust origin.  Try the video demo, then build your own media path with Sapflow, verified peer delivery from RelaySwarm and Spry TURN.</p>
           <div class="product-links">
-            <a href="/live-media.html#demo">Watch it work &rarr;</a>
+            <a href="/live-media.html">Watch it work &rarr;</a>
             <a class="is-secondary" href="/live-media.html#stack">Explore the media stack</a>
             <a class="is-secondary" href="https://github.com/forgesworn/sapflow#build-and-run">Run Sapflow</a>
           </div>
         </article>
 
         <article class="product" style="--product-colour:#b5e04a">
-          <span class="product-form">Phone app</span>
+          <span class="product-form">Source only &middot; Hosted app paused</span>
           <h3>flock</h3>
-          <p class="product-promise">Find your people, not their data.</p>
-          <p class="product-body">A group locator that walks you the last half-mile to a moving friend by voice, sound and vibration, phone still in your pocket. Location is end-to-end encrypted over Nostr and shared only with who you choose, at the precision you choose, for as long as you choose. Then it is gone.</p>
+          <p class="product-body">Explore the location-sharing source and the guidance library for finding friends by sound and vibration.</p>
           <div class="product-links">
-            <a href="https://flock.forgesworn.dev">Open flock &rarr;</a>
-            <a class="is-secondary" href="https://github.com/forgesworn/flock">Code</a>
+            <a href="https://github.com/forgesworn/flock">Source &rarr;</a>
+            <a class="is-secondary" href="https://github.com/forgesworn/flock-kit">flock-kit</a>
           </div>
         </article>
 
         <article class="product" style="--product-colour:#f472b6">
-          <span class="product-form">Web app &middot; Android</span>
+          <span class="product-form">Source &middot; Web and Android</span>
           <h3>KithMoot</h3>
-          <p class="product-promise">A town hall nobody owns.</p>
-          <p class="product-body">Video rooms over Nostr. A room is a secret held by whoever has the link, so nobody outside it can tell it exists. Join from a phone and a laptop and the room sees one person with two devices, not two strangers.</p>
+          <p class="product-body">Explore multi-device video rooms over Nostr. A phone and a laptop can appear as one participant. The public website currently says “Coming soon”.</p>
           <div class="product-links">
-            <a href="https://kithmoot.forgesworn.dev">Open KithMoot &rarr;</a>
-            <a class="is-secondary" href="https://github.com/forgesworn/kithmoot">Code</a>
+            <a href="https://github.com/forgesworn/kithmoot">Source &rarr;</a>
           </div>
         </article>
 
@@ -1506,9 +1502,9 @@
           <span class="product-form">Web app &middot; Self-hosted node</span>
           <h3>Wildbloom</h3>
           <p class="product-promise">Files that outlive their host.</p>
-          <p class="product-body">Encrypt in your browser, then keep complete copies or recoverable shards on nodes you choose. Run your own node, or use Archipelago to keep uploads on your node and optionally sell a bounded share at your price and terms. Each operator provides the storage and receives payment directly; ForgeSworn provides the software, not a storage service or marketplace.</p>
+          <p class="product-body">Bring your own signer and storage. Encrypt in your browser, then keep complete copies or recoverable shards on nodes you choose. Run your own node, or use Archipelago to keep uploads on your node and optionally sell a bounded share at your price and terms. Each operator provides the storage and receives payment directly; ForgeSworn provides the software, not a storage service or marketplace.</p>
           <div class="product-links">
-            <a href="https://wildbloom.forgesworn.dev">Open Wildbloom &rarr;</a>
+            <a href="https://wildbloom.forgesworn.dev">Explore the public preview &rarr;</a>
             <a class="is-secondary" href="https://wildbloom.forgesworn.dev/#storage">How recovery works</a>
             <a class="is-secondary" href="https://github.com/forgesworn/archipelago-apps">Archipelago</a>
           </div>
@@ -1518,7 +1514,7 @@
           <span class="product-form">Wallet &middot; Mint</span>
           <h3>notecase &amp; moneyer</h3>
           <p class="product-promise">Money you can hand over like a banknote.</p>
-          <p class="product-body">Lightning bearer notes (LNURLcash): the secret is the money, so a note passes from hand to hand with no account on either side. notecase is the wallet, built so no crash, timeout or lying mint can lose a note. moneyer is the mint that strikes them.</p>
+          <p class="product-body">Lightning bearer notes (LNURLcash): the secret is the money, so a note passes from hand to hand with no account on either side. notecase is the wallet. moneyer is the mint that strikes them.</p>
           <div class="product-links">
             <a href="https://github.com/forgesworn/notecase">notecase &rarr;</a>
             <a href="https://github.com/forgesworn/moneyer">moneyer &rarr;</a>
@@ -1584,7 +1580,7 @@
     <div class="container">
       <div class="creed-inner reveal">
         <span class="section-label">Why</span>
-        <p class="creed-lede">Freedom isn&rsquo;t ours to grant &mdash; it&rsquo;s already yours. We forge the tools to help you reclaim what you&rsquo;ve lost, keep what you hold, and share them openly: a commons that belongs to everyone. Each is a real alternative to what you use now &mdash; as good or better, and free in every sense: free of cost, free of capture, free to use without permission.</p>
+        <p class="creed-lede">Freedom isn&rsquo;t ours to grant &mdash; it&rsquo;s already yours. We forge the tools to help you reclaim what you&rsquo;ve lost, keep what you hold, and share them openly: a commons that belongs to everyone. You choose which parts to run and who provides the infrastructure.</p>
         <span class="section-label">The vows we&rsquo;re held to</span>
         <ul class="vows">
           <li>
@@ -1778,7 +1774,7 @@
     <div class="container">
       <h2 class="reveal">Pick a block and start</h2>
       <p class="reveal">
-        Every project here is MIT-licensed. Use one, use many, or use them all together. If something we make saves you from a platform, tell us; if it falls short, tell us louder.
+        See the project repositories for licences and third-party notices. Explore a complete workflow or support the work.
       </p>
       <div class="closing-actions reveal">
         <a href="/use-cases.html" class="btn-primary">See <!-- USE_CASE_COUNT --> worked use cases</a>
@@ -1996,6 +1992,5 @@
       });
     });
   </script>
-  <script type="module" src="/media-lab.mjs?v=20261101-steady-counters"></script>
 </body>
 </html>

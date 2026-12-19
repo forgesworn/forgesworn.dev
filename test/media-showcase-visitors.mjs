@@ -7,7 +7,7 @@ import { readFile, writeFile, mkdir } from 'node:fs/promises';
 import { resolve, relative, dirname, extname } from 'node:path';
 import { chromium } from 'playwright';
 
-const options = { url: 'https://forgesworn.dev/', quality: 'preview' };
+const options = { url: 'https://forgesworn.dev/live-media.html', quality: 'preview' };
 for (let index = 2; index < process.argv.length; index += 2) {
   const name = { '--url': 'url', '--quality': 'quality', '--site': 'site', '--output': 'output', '--screenshots': 'screenshots',
     '--observe-seconds': 'observeSeconds', '--min-peer-bytes': 'minPeerBytes', '--min-peer-share': 'minPeerShare', '--diagnostics': 'diagnostics',
@@ -28,7 +28,7 @@ const mime = { '.html': 'text/html', '.css': 'text/css', '.mjs': 'text/javascrip
   '.wasm': 'application/wasm', '.m3u8': 'application/vnd.apple.mpegurl', '.mp4': 'video/mp4',
   '.m4s': 'video/iso.segment', '.svg': 'image/svg+xml', '.txt': 'text/plain' };
 const receipt = { schema: 2, measuredAt: new Date().toISOString(), passed: false, page: url.href, quality: options.quality,
-  scenario: 'Actual homepage, two independent contexts, one visible player each',
+  scenario: 'Actual listening room, two independent contexts, one visible player each',
   candidateStaticFileRouting: Boolean(options.site), publicSignallingSimulated: false, nativeWebRtc: true,
   mediaDecodingSimulated: false, hiddenHolders: 0, noAutoplayOverride: true,
   networkBoundary: 'Two fresh contexts on one Mac; actual public Nostr WSS and native WebRTC. Physical devices and separate-network NAT are not asserted.',

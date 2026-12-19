@@ -1,7 +1,6 @@
 # Run the media demonstration locally
 
-The [homepage](https://forgesworn.dev/) and
-[listening room](https://forgesworn.dev/live-media.html) lead with the complete
+The [listening room](https://forgesworn.dev/live-media.html) leads with the complete
 licensed 4K Deja Vu Ambient Sunrise Mix.  Play & join starts audible playback
 and real RelaySwarm participation between visitors.  Each visitor has one
 visible player.  The connection picture and byte counters use that browser's
