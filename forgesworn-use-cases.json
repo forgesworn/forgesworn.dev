@@ -1262,6 +1262,46 @@
         "Blossom",
         "Android Device Owner"
       ]
+    },
+    {
+      "id": "lora-radio-to-kithmoot-and-nostr",
+      "category": "coordination",
+      "title": "Bridge off-grid LoRa radios with KithMoot rooms and private Nostr DMs",
+      "persona": "A field team using Meshtastic and MeshCore handhelds alongside KithMoot rooms and Nostr",
+      "problem": "Meshtastic and MeshCore use incompatible LoRa modulations, existing bridges often depend on central MQTT brokers or GPL plugins, and putting a personal Nostr key on an unattended radio box risks your root identity.",
+      "outcome": "One static MIT Rust daemon bridges local Meshtastic and MeshCore radios offline, forwards cross-country DMs over NIP-17 using derived nsec-tree identities, authenticates to private Wok relays via NIP-42, and joins KithMoot room chats.",
+      "steps": [
+        "Attach one Meshtastic radio and one MeshCore companion radio to a Raspberry Pi, Linux host, or Mac for direct offline LoRa bridging with persisted EU 868 duty-cycle accounting.",
+        "Derive a compartmentalised persona key with intermesh derive (nsec-tree v1.5.1) and optionally publish a kind 30078 linkage proof while keeping the root nsec offline.",
+        "Point [nostr] at your own Wok sheltered relay (allow_nip42_auth = true) or chosen wss:// relays to exchange NIP-44 encrypted NIP-17 gift-wrapped DMs and KithMoot Keeper nudge alerts.",
+        "Attach [kithmoot] (kithmoot-agent --brain stdio) to relay selected KithMoot room chat and channels onto local LoRa handhelds without shell exposure."
+      ],
+      "stack": [
+        {
+          "repo": "intermesh",
+          "role": "Static MIT Rust daemon bridging Meshtastic, MeshCore, NIP-17 Nostr DMs, and KithMoot rooms"
+        },
+        {
+          "repo": "nsec-tree",
+          "role": "Deterministic sub-identity specification used for compartmentalised bridge keys and NIP-78 proofs"
+        },
+        {
+          "repo": "wok",
+          "role": "Private members-only Nostr relay authenticated via opt-in NIP-42 AUTH"
+        },
+        {
+          "repo": "kithmoot",
+          "role": "Encrypted Nostr rooms bridged via kithmoot-agent stdio and Keeper --nudge DMs"
+        }
+      ],
+      "protocols": [
+        "Meshtastic",
+        "MeshCore",
+        "NIP-17",
+        "NIP-42",
+        "NIP-44",
+        "nsec-tree"
+      ]
     }
   ]
 }
