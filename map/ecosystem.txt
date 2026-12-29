@@ -119,6 +119,7 @@ flock-kit = Homing Kit
 ## Mesh & location | green
 mesh-kit = Mesh Kit
 capacitor-mesh-ble = Mesh BLE
+intermesh = Intermesh
 geohash-kit = Geohash Kit
 rendezvous-kit = Rendezvous Kit
 
