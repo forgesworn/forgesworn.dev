@@ -45,6 +45,7 @@ const REPO_WEBSITES = {
   'farrier-kit': 'https://farrier-kit.forgesworn.dev',
   gopherkind: 'https://gopherkind.com',
   'heartwood-esp32': 'https://heartwood.forgesworn.dev',
+  intermesh: 'https://forgesworn.dev/intermesh/',
   'nostr-veil': 'https://veil.forgesworn.dev/',
   'nwc-kit': 'https://nwc-kit.forgesworn.dev',
   'rendezvous-kit': 'https://forgesworn.github.io/rendezvous-kit/',
@@ -67,6 +68,7 @@ const REPO_DOCS = {
   bark: 'https://github.com/forgesworn/bark/blob/main/ARCHITECTURE.md',
   sapwood: 'https://github.com/forgesworn/sapwood/blob/main/ARCHITECTURE.md',
   'nsec-tree': 'https://github.com/forgesworn/nsec-tree/blob/main/ARCHITECTURE.md',
+  intermesh: 'https://github.com/forgesworn/intermesh/blob/main/docs/SETUP-GUIDE.md',
   'canary-kit': 'https://github.com/forgesworn/canary-kit/blob/main/WALKTHROUGH.md',
 };
 

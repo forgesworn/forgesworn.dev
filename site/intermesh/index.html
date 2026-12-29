@@ -1,0 +1,502 @@
+<!doctype html>
+<html lang="en-GB">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <link rel="canonical" href="https://forgesworn.dev/intermesh/" />
+    <link rel="describedby" href="https://raw.githubusercontent.com/forgesworn/intermesh/main/llms.txt" />
+    <title>intermesh · Clean-room MIT LoRa bridge for Meshtastic, MeshCore, Nostr &amp; KithMoot</title>
+    <meta
+      name="description"
+      content="Bridge stock Meshtastic and MeshCore LoRa radios offline on one host, or span continents via encrypted NIP-17 Nostr DMs, private Wok relays, and KithMoot rooms."
+    />
+    <meta property="og:type" content="website" />
+    <meta property="og:url" content="https://forgesworn.dev/intermesh/" />
+    <meta property="og:title" content="intermesh · Bridge Meshtastic, MeshCore, Nostr &amp; KithMoot" />
+    <meta
+      property="og:description"
+      content="Standalone MIT Rust binary for offline 4-radio LoRa bridging, NIP-17 Nostr backhaul, nsec-tree v1.2 identities, Wok relays, and KithMoot rooms."
+    />
+    <meta property="og:image" content="https://forgesworn.dev/social-preview.png" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="theme-color" content="#0b1012" />
+    <script type="application/ld+json">
+      {
+        "@context": "https://schema.org",
+        "@type": "SoftwareApplication",
+        "name": "intermesh",
+        "applicationCategory": "NetworkingApplication",
+        "operatingSystem": "Linux, macOS",
+        "softwareVersion": "0.3.1",
+        "license": "https://opensource.org/license/mit",
+        "url": "https://forgesworn.dev/intermesh/",
+        "downloadUrl": "https://github.com/forgesworn/intermesh/releases/tag/v0.3.1",
+        "author": {
+          "@type": "Person",
+          "name": "TheCryptoDonkey"
+        },
+        "publisher": {
+          "@type": "Organization",
+          "name": "ForgeSworn",
+          "url": "https://forgesworn.dev/"
+        }
+      }
+    </script>
+    <link
+      rel="icon"
+      href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='6' fill='%230b1012'/%3E%3Cpath d='M2 9H30V13H25Q18 14 18 20L24 23V25H8V23L13 20Q13 15 10 14Q4 14 2 9' fill='%23f5b855'/%3E%3C/svg%3E"
+    />
+    <link rel="preload" href="/fonts/fraunces-latin.woff2" as="font" type="font/woff2" crossorigin />
+    <link rel="preload" href="/fonts/inter-latin.woff2" as="font" type="font/woff2" crossorigin />
+    <link rel="stylesheet" href="/intermesh/intermesh.css" />
+  </head>
+  <body id="top">
+    <a href="#main-content" class="skip">Skip to content</a>
+
+    <header>
+      <div class="wrap topbar">
+        <a class="brand" href="/" aria-label="ForgeSworn home">
+          <svg viewBox="0 0 48 34" aria-hidden="true">
+            <path d="M1 9h46v4H14Q5 13 1 9Z" fill="#ffd98d" />
+            <path d="M12 13h28v5h-5q-8 1-7 8h-9q1-7-7-8Z" fill="#f5b855" />
+            <path d="M17 25h13l6 5v2H11v-2Z" fill="#dd8e36" />
+            <path d="m20 5-2-3m8 2 1-3m5 5 4-3" stroke="#ffbf64" stroke-width="2" stroke-linecap="round" />
+          </svg>
+          Forge<span>Sworn</span>
+        </a>
+        <nav aria-label="intermesh navigation">
+          <a href="#modes">Modes</a>
+          <a href="#design">Architecture</a>
+          <a href="#install">Install</a>
+          <a href="#compare">Compare</a>
+          <a href="#verified">Verification</a>
+          <a class="git" href="https://github.com/forgesworn/intermesh">GitHub ↗</a>
+        </nav>
+      </div>
+    </header>
+
+    <main id="main-content">
+      <section class="hero wrap" aria-labelledby="title">
+        <p class="eyebrow">ForgeSworn · v0.3.1 · MIT · Rust 1.94</p>
+        <h1 id="title">Bridge your LoRa meshes<br /><em>without brokers.</em></h1>
+        <p class="lede">
+          Connect stock Meshtastic handhelds, stock MeshCore companions, encrypted <em>NIP-17</em> Nostr clients,
+          private Wok relays, and KithMoot rooms from one standalone MIT Rust binary. Zero MQTT brokers, zero GPL-3.0
+          code, zero hard-coded servers.
+        </p>
+        <div class="actions">
+          <a class="btn primary" href="#install">Install v0.3.1 ↓</a>
+          <a class="btn" href="https://github.com/forgesworn/intermesh/blob/main/docs/SETUP-GUIDE.md">Setup guide ↗</a>
+          <a class="btn" href="https://github.com/forgesworn/intermesh/releases/tag/v0.3.1">Releases ↗</a>
+          <a class="btn" href="https://crates.io/crates/intermesh">crates.io ↗</a>
+        </div>
+
+        <figure class="topology">
+          <svg
+            viewBox="0 0 920 340"
+            role="img"
+            aria-label="intermesh topology diagram showing Meshtastic 0x94 0xC3 and MeshCore v1/v3 USB or TCP radios feeding the central intermesh Rust router alongside encrypted Nostr NIP-17/44 relays and KithMoot stdio rooms."
+          >
+            <rect width="920" height="340" rx="10" fill="#0d1418" />
+            <g stroke="#26343b" stroke-width="1" stroke-dasharray="4 4">
+              <line x1="276" y1="92" x2="346" y2="146" />
+              <line x1="276" y1="248" x2="346" y2="194" />
+              <line x1="574" y1="146" x2="644" y2="92" />
+              <line x1="574" y1="194" x2="644" y2="248" />
+            </g>
+            <g stroke="#f5b855" stroke-width="2" fill="none" stroke-linecap="round">
+              <path d="M276 92 C310 92, 314 146, 344 146" />
+              <path d="M338 141 L345 146 L338 151" />
+            </g>
+            <g stroke="#4dd4ac" stroke-width="2" fill="none" stroke-linecap="round">
+              <path d="M276 248 C310 248, 314 194, 344 194" />
+              <path d="M338 189 L345 194 L338 199" />
+            </g>
+            <g stroke="#b49cff" stroke-width="2" fill="none" stroke-linecap="round">
+              <path d="M576 146 C606 146, 610 92, 644 92" />
+              <path d="M638 87 L645 92 L638 97" />
+              <path d="M576 194 C606 194, 610 248, 644 248" />
+              <path d="M638 243 L645 248 L638 253" />
+            </g>
+
+            <rect x="28" y="42" width="248" height="100" rx="10" fill="#131c21" stroke="#f5b855" stroke-opacity="0.55" />
+            <text x="46" y="72" fill="#f5b855" font-family="JetBrains, monospace" font-size="12" letter-spacing="1">MESHTASTIC</text>
+            <text x="46" y="98" fill="#f4f1ea" font-family="Fraunces, Georgia, serif" font-size="20">Stock Handheld / Node</text>
+            <text x="46" y="122" fill="#95a9b2" font-family="JetBrains, monospace" font-size="11">0x94 0xC3 serial or TCP · no MQTT</text>
+
+            <rect x="28" y="198" width="248" height="100" rx="10" fill="#131c21" stroke="#4dd4ac" stroke-opacity="0.55" />
+            <text x="46" y="228" fill="#4dd4ac" font-family="JetBrains, monospace" font-size="12" letter-spacing="1">MESHCORE</text>
+            <text x="46" y="254" fill="#f4f1ea" font-family="Fraunces, Georgia, serif" font-size="20">Companion v1.19.0+</text>
+            <text x="46" y="278" fill="#95a9b2" font-family="JetBrains, monospace" font-size="11">v1/v3 binary stream · dynamic contacts</text>
+
+            <rect x="346" y="78" width="228" height="184" rx="14" fill="#182329" stroke="#f5b855" stroke-opacity="0.85" stroke-width="1.5" />
+            <text x="460" y="110" text-anchor="middle" fill="#4dd4ac" font-family="JetBrains, monospace" font-size="11" letter-spacing="1.4">TOKIO DAEMON</text>
+            <text x="460" y="142" text-anchor="middle" fill="#f4f1ea" font-family="Fraunces, Georgia, serif" font-size="28" font-weight="500">intermesh</text>
+            <line x1="374" y1="158" x2="546" y2="158" stroke="#26343b" />
+            <text x="460" y="182" text-anchor="middle" fill="#b8c6cc" font-family="JetBrains, monospace" font-size="11">[[contacts]] @alias router</text>
+            <text x="460" y="202" text-anchor="middle" fill="#b8c6cc" font-family="JetBrains, monospace" font-size="11">EU 868 airtime + atomic dedup</text>
+            <text x="460" y="222" text-anchor="middle" fill="#b8c6cc" font-family="JetBrains, monospace" font-size="11">nsec-tree v1.2 persona keys</text>
+            <text x="460" y="242" text-anchor="middle" fill="#95a9b2" font-family="JetBrains, monospace" font-size="11">opt-in 2dp GPS &amp; telemetry</text>
+
+            <rect x="644" y="42" width="248" height="100" rx="10" fill="#131c21" stroke="#b49cff" stroke-opacity="0.55" />
+            <text x="662" y="72" fill="#b49cff" font-family="JetBrains, monospace" font-size="12" letter-spacing="1">NOSTR &amp; WOK</text>
+            <text x="662" y="98" fill="#f4f1ea" font-family="Fraunces, Georgia, serif" font-size="20">NIP-17 / NIP-42 Relays</text>
+            <text x="662" y="122" fill="#95a9b2" font-family="JetBrains, monospace" font-size="11">NIP-44 v2 gift wraps · user relays</text>
+
+            <rect x="644" y="198" width="248" height="100" rx="10" fill="#131c21" stroke="#b49cff" stroke-opacity="0.55" />
+            <text x="662" y="228" fill="#b49cff" font-family="JetBrains, monospace" font-size="12" letter-spacing="1">KITHMOOT</text>
+            <text x="662" y="254" fill="#f4f1ea" font-family="Fraunces, Georgia, serif" font-size="20">Encrypted Room Bridge</text>
+            <text x="662" y="278" fill="#95a9b2" font-family="JetBrains, monospace" font-size="11">kithmoot-agent --brain stdio</text>
+          </svg>
+          <figcaption>
+            <span>Fig. 01 · Dual-mode host router connecting LoRa RF networks offline or across relays</span>
+            <span>Clean-room codecs · 0600 key &amp; state storage</span>
+          </figcaption>
+        </figure>
+      </section>
+
+      <section class="wrap" id="modes" aria-labelledby="modes-heading">
+        <p class="section-num">01 / Deployment modes</p>
+        <h2 id="modes-heading">Four ways to run one binary</h2>
+        <p class="section-intro">
+          Meshtastic and MeshCore use incompatible LoRa modulations. Plug both radios into one Raspberry Pi, Mac, or
+          Linux box for air-gapped local bridging, or add user-chosen relays for encrypted cross-country reach.
+        </p>
+        <div class="modes-grid">
+          <article class="card">
+            <span class="card-tag">Mode 1 · Zero internet</span>
+            <h3>Offline local LoRa bridge</h3>
+            <p>
+              Connect one Meshtastic radio and one MeshCore companion via USB serial or TCP. Bridges 1:1 DMs,
+              <code>@alias</code> routes, private channels, and optional position or telemetry with zero relays.
+            </p>
+          </article>
+          <article class="card">
+            <span class="card-tag violet">Mode 2 · Personal remote link</span>
+            <h3>Solo radio to Nostr</h3>
+            <p>
+              Leave one LoRa radio connected at home and message local peers from any <code>NIP-17</code> Nostr client
+              on your phone, or point it at a sheltered Wok relay with <code>allow_nip42_auth = true</code>.
+            </p>
+          </article>
+          <article class="card">
+            <span class="card-tag amber">Mode 3 · Cross-country</span>
+            <h3>Mesh to mesh over NIP-17</h3>
+            <p>
+              Run <code>intermesh</code> in two cities or regions. The internet hop travels as <code>NIP-44</code>
+              encrypted, <code>NIP-17</code> gift-wrapped direct messages between derived <code>npub</code> identities.
+            </p>
+          </article>
+          <article class="card">
+            <span class="card-tag violet">Mode 4 · ForgeSworn ecosystem</span>
+            <h3>KithMoot room to LoRa</h3>
+            <p>
+              Attach <code>kithmoot-agent --brain stdio</code> to relay private KithMoot room chat and Keeper nudge
+              alerts onto local Meshtastic or MeshCore radios, sending a clean <code>leave</code> frame on shutdown.
+            </p>
+          </article>
+        </div>
+      </section>
+
+      <section class="wrap" id="design" aria-labelledby="design-heading">
+        <p class="section-num">02 / Architecture &amp; privacy</p>
+        <h2 id="design-heading">Built clean-room, cautious by default</h2>
+        <div class="prose-cols">
+          <p class="prose">
+            Existing mesh bridges often require a centralised MQTT broker, carry GPL-3.0 code from protocol wrappers, or
+            ship unattended hardware with raw personal keys on disk. <em>intermesh</em> re-implements the Meshtastic
+            <code>0x94 0xC3</code> protobuf stream and MeshCore companion framing directly in Rust with zero generated
+            protobuf bindings and zero MQTT dependencies.
+          </p>
+          <p class="prose">
+            Telemetry and location telemetry stay off by default so operators never leak home coordinates across RF or
+            relays by accident. When enabled, GPS coordinates are rounded to two decimal places by default
+            (approximately 1.1 km) and routed only across explicitly authorised routes or <code>[[contacts]]</code>
+            aliases.
+          </p>
+        </div>
+        <dl class="specs">
+          <div class="spec-row">
+            <dt>Multi-contact @alias routing</dt>
+            <dd>
+              Configure <code>[[contacts]]</code> once and message <code>@alice hello</code> or
+              <code>@bob: battery check</code> from any authorised endpoint, with sender verification across routes and
+              live <code>intermesh check</code> companion contact warnings.
+            </dd>
+          </div>
+          <div class="spec-row">
+            <dt>Position &amp; telemetry forwarding</dt>
+            <dd>
+              Clean-room decoders for <code>PORT_POSITION_APP</code> (<code>3</code>) and
+              <code>PORT_TELEMETRY_APP</code> (<code>67</code> device and environment metrics), disabled by default via
+              <code>forward_position = false</code>, <code>position_precision_decimals = 2</code>, and
+              <code>forward_telemetry = false</code>.
+            </dd>
+          </div>
+          <div class="spec-row">
+            <dt>Compartmentalised nsec-tree keys</dt>
+            <dd>
+              Implements <code>nsec-tree</code> Protocol <code>v1.2</code> (matching <code>v1.6.0</code> stable and
+              <code>v1.7.0-alpha.2</code> frozen vectors): derive dedicated bridge persona keys with
+              <code>intermesh derive</code> and optional signed <code>kind:30078</code> proofs while keeping your root
+              <code>nsec</code> offline.
+            </dd>
+          </div>
+          <div class="spec-row">
+            <dt>EU 868 duty-cycle &amp; loop guard</dt>
+            <dd>
+              Rolling hourly airtime ledger (<code>airtime_cap_ms_per_hour</code>), TTL-bounded deduplication flushed
+              atomically to <code>0600</code> state files on <code>SIGINT</code>/<code>SIGTERM</code>, MQTT echo drops
+              (<code>ignore_via_mqtt = true</code>), and per-source rate limits.
+            </dd>
+          </div>
+          <div class="spec-row">
+            <dt>Security &amp; unsafe boundary</dt>
+            <dd>
+              Workspace crates carry <code>#![forbid(unsafe_code)]</code> outside one documented Unix
+              <code>termios</code>/<code>ioctl</code> serial setup block (setting <code>~HUPCL</code> and
+              <code>TIOCM_DTR</code> without resetting ESP32-S3 USB-Serial/JTAG boards). Enforced in CI with
+              <code>cargo audit</code> and <code>cargo deny</code> across 110 verified permissive crates.
+            </dd>
+          </div>
+          <div class="spec-row">
+            <dt>Scriptable diagnostics</dt>
+            <dd>
+              <code>ports</code>, <code>probe</code>, <code>check --verbose</code>, <code>status</code>,
+              <code>init</code>, <code>keygen</code>, and <code>derive</code> all support <code>--json</code> for
+              head-less setups and monitoring.
+            </dd>
+          </div>
+        </dl>
+      </section>
+
+      <section class="wrap" id="install" aria-labelledby="install-heading">
+        <p class="section-num">03 / Install &amp; quick start</p>
+        <h2 id="install-heading">One command to install, four to bridge</h2>
+        <p class="section-intro">
+          Download a SHA-256 verified Debian package, install the SLSA-attested binary tarball, or compile from
+          crates.io.
+        </p>
+
+        <div class="install-grid">
+          <article class="install-block">
+            <span class="card-tag">Debian / Raspberry Pi OS (.deb)</span>
+            <h3>Bookworm &amp; Trixie</h3>
+            <p>
+              Ships <code>/usr/bin/intermesh</code>, systemd unit, and example TOMLs for <code>arm64</code> and
+              <code>amd64</code> (<code>glibc &gt;= 2.36</code>).
+            </p>
+            <pre><code>curl -LO https://github.com/forgesworn/intermesh/releases/download/v0.3.1/intermesh_0.3.1_arm64.deb
+sudo dpkg -i intermesh_0.3.1_arm64.deb</code></pre>
+          </article>
+
+          <article class="install-block">
+            <span class="card-tag amber">Linux &amp; macOS tarball</span>
+            <h3>Checksum-verified installer</h3>
+            <p>
+              Installs the release binary into <code>~/.local/bin</code> and verifies against <code>SHA256SUMS.txt</code>.
+            </p>
+            <pre><code>curl -fsSL https://raw.githubusercontent.com/forgesworn/intermesh/main/scripts/install.sh | sh
+gh attestation verify ~/.local/bin/intermesh -R forgesworn/intermesh</code></pre>
+          </article>
+
+          <article class="install-block">
+            <span class="card-tag violet">Rust toolchain (MSRV 1.94)</span>
+            <h3>Build from crates.io</h3>
+            <p>
+              Published with tokenless <code>crates.io</code> Trusted Publishing directly from the tagged main branch.
+            </p>
+            <pre><code>cargo install intermesh --locked
+intermesh --version</code></pre>
+          </article>
+        </div>
+
+        <div class="quickstart">
+          <h3>Five-minute local radio setup</h3>
+          <p>
+            Discover USB serial devices without opening ports, scaffold an owner-only (<code>0600</code>) config, verify
+            radio handshakes and contacts, then run.
+          </p>
+          <pre><code>intermesh ports
+intermesh init --mode local --out ~/.config/intermesh/local.toml --mt-serial /dev/cu.usbserial-0001 --mc-serial /dev/cu.usbmodem101
+intermesh check --config ~/.config/intermesh/local.toml --verbose
+intermesh run --config ~/.config/intermesh/local.toml</code></pre>
+        </div>
+      </section>
+
+      <section class="wrap" id="compare" aria-labelledby="compare-heading">
+        <p class="section-num">04 / Landscape</p>
+        <h2 id="compare-heading">How intermesh compares</h2>
+        <p class="section-intro">
+          Different mesh bridges make different trade-offs. Choose <em>intermesh</em> when you want a permissive MIT
+          daemon that keeps both radios stock, avoids MQTT brokers, and ties directly into Nostr and KithMoot.
+        </p>
+
+        <div class="table-scroll">
+          <table>
+            <thead>
+              <tr>
+                <th>Project</th>
+                <th>Networks</th>
+                <th>Backhaul</th>
+                <th>Identity &amp; routing</th>
+                <th>Packaging &amp; checks</th>
+                <th>Licence</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr class="us">
+                <td>intermesh</td>
+                <td>Meshtastic, MeshCore, Nostr, KithMoot</td>
+                <td>Direct serial/TCP + Nostr <code>wss://</code> / Wok NIP-42 (zero MQTT)</td>
+                <td><code>nsec-tree</code> v1.2 (<code>npub</code>), NIP-78 proofs, <code>@alias</code>, opt-in pos/tel</td>
+                <td>Tarballs, <code>.deb</code> (Bookworm+), SLSA, crates.io, 38+4 tests, live RF proof</td>
+                <td>MIT</td>
+              </tr>
+              <tr>
+                <td>RelayFabric</td>
+                <td>Reticulum/LXMF, Signal, Meshtastic, MeshCore, Nostr, Bitchat</td>
+                <td>Multi-process IPC + MQTT (uses MQTT for Meshtastic)</td>
+                <td>Gateway identity, sealed routing</td>
+                <td>Packaged <code>.deb</code>, web UI, cosign</td>
+                <td>Apache-2.0</td>
+              </tr>
+              <tr>
+                <td>Akita (AMMB)</td>
+                <td>Meshtastic, MeshCore</td>
+                <td>Local USB / MQTT (no Nostr)</td>
+                <td>Text prefix</td>
+                <td>Unit and integration tests</td>
+                <td>GPL-3.0</td>
+              </tr>
+              <tr>
+                <td>hoplink</td>
+                <td>Meshtastic, MeshCore, Discord</td>
+                <td>Discord webhooks</td>
+                <td>Display name</td>
+                <td>Hardware-tested suite</td>
+                <td>Unspecified</td>
+              </tr>
+              <tr>
+                <td>MESH-API</td>
+                <td>Meshtastic, MeshCore, AI bots</td>
+                <td>Discord, Telegram, MQTT</td>
+                <td>Node IDs</td>
+                <td>Limited automated coverage</td>
+                <td>GPL-3.0</td>
+              </tr>
+              <tr>
+                <td>noshtastic</td>
+                <td>Meshtastic, Nostr</td>
+                <td>Offline LoRa negentropy sync</td>
+                <td>Raw <code>npub</code> (notes)</td>
+                <td>Minimal</td>
+                <td>GPL-3.0</td>
+              </tr>
+              <tr>
+                <td>roadbeacon</td>
+                <td>MeshCore, Nostr (road events)</td>
+                <td>Nostr relays</td>
+                <td><code>npub</code></td>
+                <td>Single-purpose app</td>
+                <td>Unlicense</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </section>
+
+      <section class="wrap" id="verified" aria-labelledby="verified-heading">
+        <p class="section-num">05 / Evidence &amp; boundaries</p>
+        <h2 id="verified-heading">What was actually tested</h2>
+        <div class="limits">
+          <article class="card">
+            <span class="card-tag">Observed verification</span>
+            <h3>Hardware RF, CI &amp; Debian checks</h3>
+            <ul>
+              <li>
+                <strong>Automated workspace suite:</strong> 38 workspace tests (1 unit, 15 E2E, 2 robustness fuzz, 13
+                core vectors, 7 Nostr) and 4 doc-tests pass on Linux, macOS, and offline Forge CI alongside
+                <code>cargo audit</code> and <code>cargo deny</code>.
+              </li>
+              <li>
+                <strong>Four-radio physical RF bench (<code>v0.3.0</code>):</strong> Live offline bridging across
+                Meshtastic <code>EU_868 LongFast</code> and MeshCore <code>Heltec V4 OLED</code>
+                (<code>v1.19.0</code>, <code>EU/UK Narrow</code>) verified bidirectional <code>@alias</code> DMs,
+                <code>PORT_TELEMETRY_APP</code>, synthetic 2-decimal <code>PORT_POSITION_APP</code>, live
+                <code>check</code> contact warnings, and clean <code>SIGTERM</code> flush.
+              </li>
+              <li>
+                <strong>Package installs (<code>v0.3.1</code>):</strong> Zero-warning <code>dpkg -i</code>,
+                <code>--version</code>, <code>keygen --json</code>, and <code>ports --json</code> verified in both
+                Debian 12 Bookworm (<code>glibc 2.36</code>) and Debian 13 Trixie (<code>glibc 2.41</code>) containers
+                for <code>arm64</code> and <code>amd64</code>.
+              </li>
+            </ul>
+          </article>
+
+          <article class="card">
+            <span class="card-tag amber">Honest limits</span>
+            <h3>Know before deploying</h3>
+            <ul>
+              <li>
+                <strong>CLI and TOML only:</strong> <em>intermesh</em> has no browser UI; configure routes with
+                <code>intermesh init</code> and monitor with <code>status --json</code> and <code>check --json</code>.
+              </li>
+              <li>
+                <strong>Linux glibc floor:</strong> Prebuilt Linux binaries and <code>.deb</code> packages require
+                <code>glibc &gt;= 2.36</code> (Debian 12 Bookworm, Raspberry Pi OS Bookworm, Ubuntu 22.10+, or newer).
+              </li>
+              <li>
+                <strong>Container vs systemd Pi host:</strong> Debian container tests verified package extraction and
+                execution; running <code>systemctl start intermesh</code> on a live Raspberry Pi OS host has not yet
+                been executed here.
+              </li>
+              <li>
+                <strong>LoRa RF reality:</strong> Over-the-air broadcasts can be heard in range, and MeshCore channel
+                frames carry no sender signature on the wire.
+              </li>
+            </ul>
+          </article>
+        </div>
+      </section>
+    </main>
+
+    <footer class="wrap">
+      <div class="footer-grid">
+        <a class="brand" href="/" aria-label="ForgeSworn home">
+          <svg viewBox="0 0 48 34" aria-hidden="true">
+            <path d="M1 9h46v4H14Q5 13 1 9Z" fill="#ffd98d" />
+            <path d="M12 13h28v5h-5q-8 1-7 8h-9q1-7-7-8Z" fill="#f5b855" />
+            <path d="M17 25h13l6 5v2H11v-2Z" fill="#dd8e36" />
+            <path d="m20 5-2-3m8 2 1-3m5 5 4-3" stroke="#ffbf64" stroke-width="2" stroke-linecap="round" />
+          </svg>
+          Forge<span>Sworn</span>
+        </a>
+        <div class="footer-links">
+          <a href="/">All projects</a>
+          <a href="/use-cases.html">Use cases</a>
+          <a href="https://github.com/forgesworn/intermesh">GitHub ↗</a>
+          <a href="https://github.com/forgesworn/intermesh/releases/tag/v0.3.1">v0.3.1 Release ↗</a>
+          <a href="https://crates.io/crates/intermesh">crates.io ↗</a>
+          <a href="https://raw.githubusercontent.com/forgesworn/intermesh/main/llms.txt">llms.txt ↗</a>
+          <a href="https://github.com/forgesworn/intermesh/blob/main/SECURITY.md">Security ↗</a>
+        </div>
+      </div>
+
+      <div class="support">
+        <span>Support development:</span>
+        <a href="https://github.com/sponsors/TheCryptoDonkey">GitHub Sponsors</a>
+        <a href="https://ko-fi.com/brays">Ko-fi</a>
+        <a href="https://geyser.fund/project/forgesworn">Geyser</a>
+        <a href="https://njump.me/npub1mgvlrnf5hm9yf0n5mf9nqmvarhvxkc6remu5ec3vf8r0txqkuk7su0e7q2">Nostr zaps</a>
+        <span>Lightning: <code>profusemeat89@walletofsatoshi.com</code></span>
+      </div>
+
+      <p class="colophon">
+        MIT License · Copyright (c) 2026 TheCryptoDonkey, published under ForgeSworn · This page is static: no scripts,
+        no tracking, no third-party requests.
+      </p>
+    </footer>
+  </body>
+</html>
